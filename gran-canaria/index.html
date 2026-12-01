@@ -49,7 +49,7 @@ h3{font-size:21px;letter-spacing:-.01em}
 .fg div{border-left:3px solid var(--sun);padding-left:12px}
 .fg b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.1;white-space:nowrap}
 .fg span{font-size:14.5px;color:#cfe3ec}
-.nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:6px;overflow-x:auto;padding:9px max(5vw,16px)}
+.nav{background:var(--deep);display:flex;gap:6px;overflow-x:auto;padding:9px max(5vw,16px)}
 .nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.1)}
 .nav a:hover,.nav a:focus-visible{background:var(--sun);color:var(--lava);outline:none}
 .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -161,6 +161,25 @@ footer a{color:#fff}
 .wxr{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #353339;font-size:15px;align-items:center}
 .wxr:last-child{border-bottom:0}
 .wxr b{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.navbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;background:var(--deep)}
+.navbar .nav{position:static;flex:1;padding-left:8px}
+.burger{flex:none;width:52px;height:52px;margin-left:max(calc(5vw - 10px),8px);border:0;border-radius:14px;background:var(--sun);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.burger span{display:block;width:24px;height:3px;border-radius:2px;background:#13212b}
+.burger:focus-visible,.dclose:focus-visible,.drawer a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(6,22,36,.55)}
+.drawer{position:fixed;z-index:31;top:0;left:0;bottom:0;width:min(86vw,360px);background:var(--deep);color:#fff;display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.35);overflow-y:auto}
+.dtop{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 10px}
+.dtop b{font-family:Shrikhand,Outfit,serif;font-weight:400;font-size:28px;color:#ffe9b8}
+.dclose{width:48px;height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.drawer ul{list-style:none;margin:0;padding:6px 10px}
+.drawer li a{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font-size:18px;font-weight:500}
+.drawer li a:hover{background:rgba(255,255,255,.1)}
+.drawer li a i{width:12px;height:12px;border-radius:50%;background:var(--c,var(--sun));flex:none}
+.dlang{display:flex;gap:8px;margin-top:auto;padding:16px 18px 24px}
+.dlang button{flex:1;min-height:50px;border:0;border-radius:99px;font:700 17px Outfit,sans-serif;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.dlang button[aria-pressed=true]{background:#c8236b}
 </style>
 </head>
 <body>
@@ -181,7 +200,9 @@ footer a{color:#fff}
 </div>
 </section>
 
-<nav class="nav" id="nav" aria-label="Menu"></nav>
+<div class="navbar"><button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button><nav class="nav" id="nav" aria-label="Menu"></nav></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Menu"><div class="dtop"><b id="dtitle">Menu</b><button type="button" class="dclose" id="dclose" aria-label="Chiudi">✕</button></div><ul id="dlist"></ul><div class="dlang"><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="es">Español</button></div></aside>
 <section class="band figs">
 <div class="wrap fg">
 <div><b>314 €</b><span data-t="f1"></span></div>
@@ -530,6 +551,8 @@ const render=()=>{
  document.documentElement.lang=L;
  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(k==='cliT')el.innerHTML=t.cliT.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');else el.innerHTML=t[k];});
  $('#nav').innerHTML=t.nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+ $('#dlist').innerHTML=t.nav.map(n=>`<li><a href="#${n[0]}" style="--c:${({d25:'#16a3a8',d26:'#d8902a',d27:'#b23a48',d28:'#3c8d4e',d29:'#6b7a86'})[n[0]]||'#f0a53a'}"><i></i>${n[1]}</a></li>`).join('');
+ document.querySelectorAll('.dlang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  $('#langfab').textContent=t.fab;
  $('#tabla').innerHTML=D.map(d=>`<tr><td data-l="${t.thDay}"><span><span class="dot" style="background:${d.hex}"></span><a href="#${d.id}">${d.short}</a></span></td><td data-l="${t.thZone}">${d.zone}</td><td data-l="${t.must}">${d.must}</td></tr>`).join('');
@@ -567,6 +590,12 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
 $('#langfab').addEventListener('click',()=>setL(L==='it'?'es':'it'));
 $('#checklist').addEventListener('change',e=>{const i=e.target.id.slice(2);saved[i]=e.target.checked;try{localStorage.setItem('gc-check',JSON.stringify(saved))}catch(err){}});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();});
+const dr=$('#drawer'),sc=$('#scrim'),bg=$('#burger');
+const openD=o=>{dr.hidden=!o;sc.hidden=!o;bg.setAttribute('aria-expanded',o);if(o)$('#dclose').focus();else bg.focus();};
+bg.addEventListener('click',()=>openD(true));$('#dclose').addEventListener('click',()=>openD(false));sc.addEventListener('click',()=>openD(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dr.hidden)openD(false)});
+$('#dlist').addEventListener('click',e=>{if(e.target.closest('a'))openD(false)});
+dr.querySelector('.dlang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.lang)});
 render();loadWx();
 }
 </script>
