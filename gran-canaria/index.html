@@ -145,6 +145,22 @@ footer a{color:#fff}
 .lang button:focus-visible,.langfab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ht{top:clamp(92px,11vw,120px)}
 .langfab{position:fixed;z-index:20;right:16px;bottom:16px;min-height:52px;padding:0 20px;border:0;border-radius:99px;background:#c8236b;color:#fff;font:700 17px Outfit,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+
+.mapbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.mapbtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.eat{margin:0 clamp(16px,3vw,30px) 24px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.eat h4{margin:0 0 6px;font-size:18px}
+.eat ul{list-style:none;margin:0;padding:0}
+.eat li{padding:10px 0;border-bottom:1px solid var(--line)}
+.eat li:last-child{border-bottom:0}
+.eat a{font-weight:700;color:var(--ink)}
+.food h3{font-size:19px}
+.food .where{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--mag)}
+.wxc{background:rgba(255,255,255,.06);border:1px solid #353339;border-radius:16px;padding:16px}
+.wxc h3{margin-bottom:8px}
+.wxr{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #353339;font-size:15px;align-items:center}
+.wxr:last-child{border-bottom:0}
+.wxr b{white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -201,6 +217,20 @@ footer a{color:#fff}
 <h2 data-t="topH"></h2>
 <p class="lead" data-t="topP"></p>
 <ol class="pola" id="toplist"></ol>
+</div>
+</section>
+<section class="band" id="comer">
+<div class="wrap">
+<h2 data-t="foodH"></h2>
+<p class="lead" data-t="foodP"></p>
+<div class="grid3" id="food"></div>
+</div>
+</section>
+<section class="band dark" id="tiempo">
+<div class="wrap">
+<h2 data-t="wxH2"></h2>
+<p class="lead" data-t="wxP2"></p>
+<div class="grid3" id="wx"></div>
 </div>
 </section>
 <section class="band" id="dinero">
@@ -355,7 +385,7 @@ const CHECK=['Reservar el apartamento en Maspalomas y preguntar por el aparcamie
 
 const T={
 es:{sub:'Navidad 2026 · del 25 al 29 de diciembre · base en Maspalomas y coche de alquiler',fri:'Vie',
-nav:[['resumen','Resumen'],['d25','Vie 25'],['d26','Sáb 26'],['d27','Dom 27'],['d28','Lun 28'],['d29','Mar 29'],['top','Lo más impresionante'],['dinero','Presupuesto'],['reservas','Reservas'],['clima','Clima y maleta'],['extra','Lo que no entra']],
+nav:[['resumen','Resumen'],['d25','Vie 25'],['d26','Sáb 26'],['d27','Dom 27'],['d28','Lun 28'],['d29','Mar 29'],['top','Lo más impresionante'],['comer','Qué comer'],['tiempo','El tiempo'],['dinero','Presupuesto'],['reservas','Reservas'],['clima','Clima y maleta'],['extra','Lo que no entra']],
 f1:'vuelos Vueling, 157 € cada uno, ya comprados',f2:'apartamento en Maspalomas, 4 noches',f3:'por persona con todo: vuelos, casa, coche, gasolina y comidas',f4:'de día en la costa; 18:15 se pone el sol',
 resH:'Cada día, una parte de la isla',resP:'Gran Canaria es casi redonda, de unos 50 km de lado a lado. Dormís siempre en Maspalomas, abajo del todo, la zona con más sol, y cada día salís a una parte: el sureste, el suroeste, la cumbre del centro y el norte con Las Palmas. Casi ningún tramo en coche pasa de 30 minutos. Nunca os despertáis antes de las 9:30, salvo el día de vuelta, que el avión sale a las 8:50.',
 mapN:'Mapa esquemático, no a escala exacta. Toca un día para ver solo sus paradas.',thDay:'Día',thZone:'Zona',thMust:'Lo que no te puedes perder',
@@ -370,9 +400,9 @@ bagH:'Qué meter en la maleta',bagL:'<li><b>Solo lleváis una mochila de 40×30�
 exH:'Lo que existe y por qué no entra',exP:'Para que no veas un vídeo al volver y pienses que te lo perdiste: estos son los otros sitios famosos de la isla y la razón real por la que no están en el plan.',
 zoH:'La zona donde dormís',zoP:'Maspalomas es la zona con más sol de la isla y la más animada en Navidad: dunas, playa y restaurantes abiertos, a 25 minutos del aeropuerto. El precio es que el norte queda a 1 h 15 y Las Palmas a 45 minutos, por eso el lunes es un día largo.',zoS:'Para dormir, lo más agradable es Meloneras o la zona del Faro: más tranquilas y bonitas que Playa del Inglés, que es más de fiesta. Comprobad que el alojamiento tenga aparcamiento.',
 foot:'<p style="margin-top:0"><b style="color:#fff">Fuentes y enlaces útiles:</b> <a href="https://www.eldiario.es/canariasahora/sociedad/horario-subir-roque-nublo-acceder-reservar-visita_1_13415122.html">Cómo reservar el Roque Nublo</a> · <a href="https://www.grancanaria.com/turismo/en/culture/archaeological-sites/cenobio-de-valeron">Horario del Cenobio de Valerón</a> · <a href="https://canarias-lovers.com/es/barranco-vacas-gran-canaria-tobas-colores/">Barranco de las Vacas</a> · <a href="https://www.lonelyplanet.com/pois/1513400">Restaurante cueva Tagoror</a> · <a href="https://rtvc.es/las-palmas-de-gran-canaria-baja-tasas-criminalidad-diciembre-2025/">Seguridad en Las Palmas</a></p><p style="margin-bottom:0">Distancias y tiempos en coche aproximados, sin tráfico. Horarios y precios pueden cambiar: confirmad en Google Maps el mismo día.</p>',
-imp:'imprescindible',walk:'A pie:',min:'min en coche',long:'tramo largo',total:'Total',all:'Todos',airport:'Aeropuerto',fab:'Leggi in italiano',must:'Imprescindible'},
+imp:'imprescindible',walk:'A pie:',go:'Cómo llegar',eatH:'Dónde comer',foodH:'Qué comer y beber',foodP:'Lo típico canario y dónde probarlo en vuestra ruta. Los nombres de los platos se piden así en la carta.',wxH2:'El tiempo',wxP2:'Previsión en directo para la costa, la montaña y la ciudad. Si el domingo hay niebla en la cumbre, cambiadlo por un día de playa.',wxTrip:'Del 25 al 29 de diciembre',wxSoon:'Todavía no hay previsión para vuestras fechas: aparece unos 15 días antes. Mientras, así está estos días:',wxErr:'Sin conexión no se puede cargar el tiempo.',wxLoad:'Cargando…',rain:'lluvia',where:'Dónde:',min:'min en coche',long:'tramo largo',total:'Total',all:'Todos',airport:'Aeropuerto',fab:'Leggi in italiano',must:'Imprescindible'},
 it:{sub:'Natale 2026 · dal 25 al 29 dicembre · base a Maspalomas e auto a noleggio',fri:'Ven',
-nav:[['resumen','Riepilogo'],['d25','Ven 25'],['d26','Sab 26'],['d27','Dom 27'],['d28','Lun 28'],['d29','Mar 29'],['top','Il più spettacolare'],['dinero','Budget'],['reservas','Prenotazioni'],['clima','Clima e valigia'],['extra','Cosa resta fuori']],
+nav:[['resumen','Riepilogo'],['d25','Ven 25'],['d26','Sab 26'],['d27','Dom 27'],['d28','Lun 28'],['d29','Mar 29'],['top','Il più spettacolare'],['comer','Cosa mangiare'],['tiempo','Meteo'],['dinero','Budget'],['reservas','Prenotazioni'],['clima','Clima e valigia'],['extra','Cosa resta fuori']],
 f1:'voli Vueling, 157 € a testa, già comprati',f2:'appartamento a Maspalomas, 4 notti',f3:'a persona con tutto: voli, casa, auto, benzina e pasti',f4:'di giorno sulla costa; il sole tramonta alle 18:15',
 resH:'Ogni giorno, una parte dell’isola',resP:'Gran Canaria è quasi rotonda, circa 50 km da una parte all’altra. Dormite sempre a Maspalomas, in fondo all’isola, la zona più soleggiata, e ogni giorno andate in una parte diversa: il sud-est, il sud-ovest, le cime del centro e il nord con Las Palmas. Quasi nessun tratto in auto supera i 30 minuti. Non vi svegliate mai prima delle 9:30, tranne il giorno del ritorno, perché l’aereo parte alle 8:50.',
 mapN:'Mappa schematica, non in scala esatta. Tocca un giorno per vedere solo le sue tappe.',thDay:'Giorno',thZone:'Zona',thMust:'Da non perdere',
@@ -387,7 +417,7 @@ bagH:'Cosa mettere in valigia',bagL:'<li><b>Avete solo uno zaino di 40×30×20 c
 exH:'Cosa c’è e perché resta fuori',exP:'Così, se al ritorno vedete un video, non penserete di esservelo perso: questi sono gli altri posti famosi dell’isola e il vero motivo per cui non sono nel piano.',
 zoH:'La zona dove dormite',zoP:'Maspalomas è la zona più soleggiata dell’isola e la più animata a Natale: dune, spiaggia e ristoranti aperti, a 25 minuti dall’aeroporto. Il prezzo da pagare è che il nord è a 1 h 15 e Las Palmas a 45 minuti, per questo lunedì è una giornata lunga.',zoS:'Per dormire, i posti più piacevoli sono Meloneras o la zona del Faro: più tranquille e belle di Playa del Inglés, che è più da festa. Controllate che l’alloggio abbia il parcheggio.',
 foot:'<p style="margin-top:0"><b style="color:#fff">Fonti e link utili (in spagnolo):</b> <a href="https://www.eldiario.es/canariasahora/sociedad/horario-subir-roque-nublo-acceder-reservar-visita_1_13415122.html">Come prenotare il Roque Nublo</a> · <a href="https://www.grancanaria.com/turismo/en/culture/archaeological-sites/cenobio-de-valeron">Orari del Cenobio de Valerón</a> · <a href="https://canarias-lovers.com/es/barranco-vacas-gran-canaria-tobas-colores/">Barranco de las Vacas</a> · <a href="https://www.lonelyplanet.com/pois/1513400">Ristorante grotta Tagoror</a> · <a href="https://rtvc.es/las-palmas-de-gran-canaria-baja-tasas-criminalidad-diciembre-2025/">Sicurezza a Las Palmas</a></p><p style="margin-bottom:0">Distanze e tempi in auto approssimativi, senza traffico. Orari e prezzi possono cambiare: controllate su Google Maps il giorno stesso.</p>',
-imp:'imperdibile',walk:'A piedi:',min:'min in auto',long:'tratto lungo',total:'Totale',all:'Tutti',airport:'Aeroporto',fab:'Leer en español',must:'Da non perdere'}};
+imp:'imperdibile',walk:'A piedi:',go:'Come arrivare',eatH:'Dove mangiare',foodH:'Cosa mangiare e bere',foodP:'Il tipico canario e dove assaggiarlo lungo il vostro percorso. I nomi spagnoli sono quelli da cercare nel menu.',wxH2:'Il meteo',wxP2:'Previsioni in diretta per la costa, la montagna e la città. Se domenica c’è nebbia sulle cime, scambiatela con una giornata di mare.',wxTrip:'Dal 25 al 29 dicembre',wxSoon:'Non ci sono ancora previsioni per le vostre date: compaiono circa 15 giorni prima. Intanto, ecco i prossimi giorni:',wxErr:'Senza connessione non si può caricare il meteo.',wxLoad:'Caricamento…',rain:'pioggia',where:'Dove:',min:'min in auto',long:'tratto lungo',total:'Totale',all:'Tutti',airport:'Aeroporto',fab:'Leer en español',must:'Da non perdere'}};
 
 const ITD=[
 {short:'Ven 25',name:'Venerdì 25 · Dintorni: Maspalomas e la costa fino a Mogán',zone:'Maspalomas e sud-ovest',must:'Il Faro e la Charca, il belvedere delle dune, Amadores e il tramonto a Mogán',sum:'Giornata per conoscere la vostra zona senza sentieri né fretta: la mattina a piedi per Maspalomas e il pomeriggio lungo la costa, fermandovi a ogni spiaggia, fino al tramonto a Mogán. Tutto a 10–25 minuti. È Natale, ma nel sud turistico è tutto aperto.',st:[
@@ -445,6 +475,51 @@ const $=s=>document.querySelector(s);
 const IMG=DAYS.map(d=>d.stops.map(s=>PH[s[1]]||null));
 const COVER={d25:'amad2',d26:'vacas',d27:'tamadaba',d28:'auditorio',d29:'hero'};
 const TK=['nublo','tamadaba','dunas','unamuno','vacas','azul','cueva','nieves','mogan2','auditorio','yeguas','vegueta'];
+const MQ=[
+['Aeropuerto de Gran Canaria','Paseo de Meloneras','Faro de Maspalomas','Mirador de las Dunas de Maspalomas, Playa del Inglés','Cofradía de Pescadores Arguineguín','Playa de Amadores','Fuente de los Azulejos, Mogán','Puerto de Mogán',null],
+['Barranco de las Vacas, Agüimes','Barranco de Guayadeque','Restaurante Tagoror, Barranco de Guayadeque',null,'Faro de Maspalomas','Paseo de Meloneras'],
+['Mirador Degollada de las Yeguas','Fataga, Gran Canaria','San Bartolomé de Tirajana','Roque Nublo','Pico de las Nieves','Tejeda, Gran Canaria','Roque Bentayga','Mirador de Unamuno, Artenara','Pinar de Tamadaba','Puerto de las Nieves, Agaete',null],
+[null,'Catedral de Santa Ana, Vegueta, Las Palmas','El Confital, Las Palmas','Iglesia de San Juan Bautista, Arucas','Paseo de Canarias, Firgas','Basílica del Pino, Teror','Auditorio Alfredo Kraus','La Puntilla, Las Canteras',null],
+[null,'Aeropuerto de Gran Canaria',null,null]];
+const mapsURL=q=>'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(q+', Gran Canaria');
+const EAT=[
+[['Cofradía de Pescadores, Arguineguín','Pescado del día recién llegado al muelle, papas con mojo y lapas. Lo lleva la cooperativa de pescadores: sencillo y auténtico.','Pesce del giorno appena arrivato al molo, papas con mojo e patelle. Lo gestisce la cooperativa dei pescatori: semplice e autentico.','Cofradía de Pescadores Arguineguín'],
+ ['Bar Playa El Boya, El Pajar','Chiringuito junto al mar, bajo una higuera gigante, con pescado fresco. A 5 minutos de Arguineguín.','Chiosco sul mare, sotto un fico gigante, con pesce fresco. A 5 minuti da Arguineguín.','Bar Playa El Boya, El Pajar'],
+ ['La Bodeguilla, Puerto de Mogán','Para la cena: vistas al puerto y de los mejor valorados del pueblo.','Per la cena: vista sul porto ed è tra i più apprezzati del paese.','La Bodeguilla, Puerto de Mogán'],
+ ['La Taberna del Puerto, Puerto de Mogán','Pescado y ambiente tradicional, alternativa para la cena.','Pesce e atmosfera tradizionale, alternativa per la cena.','La Taberna del Puerto, Puerto de Mogán']],
+[['Tagoror, Barranco de Guayadeque','El restaurante-cueva más famoso: comida canaria dentro de la roca. Reservad, el sábado se llena.','Il ristorante-grotta più famoso: cucina canaria dentro la roccia. Prenotate, il sabato si riempie.','Restaurante Tagoror, Barranco de Guayadeque']],
+[['La Dorotea, Tejeda','Terraza con vistas a la caldera y comida canaria casera.','Terrazza con vista sulla caldera e cucina canaria casalinga.','La Dorotea, Tejeda'],
+ ['Bar Restaurante Arraigo, Tejeda','De los mejor valorados del pueblo, cocina de montaña.','Tra i più apprezzati del paese, cucina di montagna.','Bar Restaurante Arraigo, Tejeda'],
+ ['Ragú, Puerto de las Nieves','En primera línea del muelle: marisco, pescado y cocina italiana.','In prima fila sul molo: frutti di mare, pesce e cucina italiana.','Ragú, Puerto de las Nieves, Agaete'],
+ ['El Dedo de Dios, Puerto de las Nieves','Clásico de pescado frente al mar. Suele haber cola, pero va rápido.','Un classico del pesce davanti al mare. Spesso c’è coda, ma scorre veloce.','Restaurante El Dedo de Dios, Agaete']],
+[['Camino al Jamonal, Las Canteras','Tapas en la calle peatonal Dr. Miguel Rosas, junto a la playa, para comer después del Confital.','Tapas nella via pedonale Dr. Miguel Rosas, vicino alla spiaggia, per pranzare dopo il Confital.','Camino al Jamonal, Las Palmas'],
+ ['La Vegueta de Colón, Vegueta','Tapas con vistas a la catedral, al lado de la Casa de Colón.','Tapas con vista sulla cattedrale, accanto alla Casa de Colón.','La Vegueta de Colón, Las Palmas'],
+ ['La Bonita y La Champiñonería, calle Mendizábal','Dos clásicos de la calle de tapas de Vegueta.','Due classici della via delle tapas di Vegueta.','Calle Mendizábal, Vegueta, Las Palmas']],
+[]];
+const EATW=[
+['El 25 es Navidad: comprobad en Google Maps qué abre ese día.','Il 25 è Natale: controllate su Google Maps cosa è aperto quel giorno.'],
+null,
+['Muchos restaurantes del Puerto de las Nieves abren sobre todo a mediodía: confirmad que abren para cenar o cenad de vuelta en Maspalomas.','Molti ristoranti di Puerto de las Nieves aprono soprattutto a pranzo: verificate che siano aperti a cena, oppure cenate al ritorno a Maspalomas.'],
+['La famosa ruta de tapas de Vegueta es los jueves; el lunes está más tranquilo.','Il famoso giro di tapas di Vegueta è il giovedì; il lunedì è più tranquillo.'],
+null];
+const FOOD=[
+['Papas arrugadas con mojo','Papas arrugadas con mojo','Papas pequeñas cocidas en agua muy salada, con la piel arrugada. Se mojan en mojo rojo (picón, con pimienta) o verde (con cilantro). Las veréis en todas partes.','Patatine bollite in acqua molto salata, con la buccia rugosa. Si intingono nel mojo rosso (piccante, con peperoncino) o verde (con coriandolo). Le troverete ovunque.','Cualquier sitio','Ovunque'],
+['Pescado canario: vieja, cherne, sama','Pesce canario: vieja, cherne, sama','La vieja es un pez loro típico de aquí; el cherne y la sama, pescados blancos. A la plancha o fritos, con papas y mojo.','La vieja è un pesce pappagallo tipico delle isole; cherne e sama sono pesci bianchi. Alla piastra o fritti, con papas e mojo.','Arguineguín, Mogán, Agaete','Arguineguín, Mogán, Agaete'],
+['Lapas con mojo verde','Patelle con mojo verde','Lapas a la plancha, un molusco de roca, con mojo verde por encima. Muy de puerto.','Patelle alla piastra, un mollusco di scoglio, con mojo verde sopra. Tipicissime dei porti.','Arguineguín, Agaete','Arguineguín, Agaete'],
+['Queso de flor de Guía','Formaggio di flor de Guía','Queso del norte de la isla que se cuaja con flor de cardo en lugar de cuajo animal. También está muy rico el queso asado con mojo.','Formaggio del nord dell’isola, cagliato con fiori di cardo invece del caglio animale. Buonissimo anche il formaggio alla griglia con mojo.','Tejeda, Guayadeque','Tejeda, Guayadeque'],
+['Ropa vieja canaria','Ropa vieja canaria','Guiso de garbanzos con carne de ternera, pollo y papas, especiado. Plato de casa, de montaña.','Stufato di ceci con manzo, pollo e patate, speziato. Piatto casalingo, di montagna.','Tejeda, Guayadeque','Tejeda, Guayadeque'],
+['Carne de cabra y cabrito','Capra e capretto','Guisada o al horno, muy típica en los pueblos del interior.','In umido o al forno, tipicissima nei paesi dell’interno.','Guayadeque, Tejeda','Guayadeque, Tejeda'],
+['Gofio','Gofio','Harina de cereales tostados que comían ya los antiguos canarios. Se toma escaldado con caldo, en postres o amasado.','Farina di cereali tostati che mangiavano già gli antichi canari. Si mangia stemperata nel brodo, nei dolci o impastata.','Guayadeque, Tejeda','Guayadeque, Tejeda'],
+['Chorizo de Teror','Chorizo di Teror','Chorizo blando para untar en pan, rojo y con pimentón. Se compra en Teror.','Chorizo morbido da spalmare sul pane, rosso e con paprika. Si compra a Teror.','Teror','Teror'],
+['Bienmesabe','Bienmesabe','Crema dulce de almendra, miel y huevo. Su nombre significa “me sabe bien”. El de Tejeda es el más famoso.','Crema dolce di mandorle, miele e uovo. Il nome significa “che buono”. Quello di Tejeda è il più famoso.','Tejeda','Tejeda'],
+['Ron miel','Rum al miele','Licor de ron con miel, el chupito típico después de comer. La destilería Arehucas está en Arucas.','Liquore di rum e miele, il bicchierino tipico dopo pranzo. La distilleria Arehucas è ad Arucas.','Arucas y de chupito en todas partes','Arucas, e come digestivo ovunque'],
+['Café de Agaete','Caffè di Agaete','El único café que se cultiva en Europa, en el Valle de Agaete.','L’unico caffè coltivato in Europa, nella valle di Agaete.','Agaete','Agaete'],
+['Barraquito','Barraquito','Café en capas con leche condensada, licor 43, canela y piel de limón. Nació en Tenerife, pero se pide en muchos bares de aquí.','Caffè a strati con latte condensato, liquore 43, cannella e scorza di limone. È nato a Tenerife, ma si ordina in molti bar anche qui.','Cualquier bar','Qualsiasi bar']];
+const WX=[['Maspalomas',27.76,-15.586],['Roque Nublo',27.97,-15.61],['Las Palmas',28.13,-15.43]];
+const wxTxt=(c,L)=>{const e=L==='it';if(c===0)return e?'Sereno':'Despejado';if(c<=2)return e?'Poco nuvoloso':'Poco nuboso';if(c===3)return e?'Nuvoloso':'Nublado';if(c<=48)return e?'Nebbia':'Niebla';if(c<=67||c>=80&&c<=82)return e?'Pioggia':'Lluvia';if(c<=77)return e?'Neve':'Nieve';return e?'Temporale':'Tormenta'};
+let WXD=null;
+const loadWx=()=>{fetch('https://api.open-meteo.com/v1/forecast?latitude='+WX.map(w=>w[1]).join(',')+'&longitude='+WX.map(w=>w[2]).join(',')+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Atlantic%2FCanary&forecast_days=16').then(r=>r.json()).then(j=>{WXD=Array.isArray(j)?j:[j];drawWx()}).catch(()=>{WXD='err';drawWx()})};
+
 const DAYS_IT=DAYS.map((d,i)=>{const t=ITD[i];return {...d,short:t.short,name:t.name,zone:t.zone,must:t.must,sum:t.sum,stops:d.stops.map((s,j)=>{const x=t.st[j];return [s[0],x[0],s[2]?[s[2][0],s[2][1],s[2][2]?x[1]:null]:null,x[2],s[4],x[3],s[6],x[4]]})}});
 let saved={};try{saved=JSON.parse(localStorage.getItem('gc-check')||'{}')}catch(e){}
 let sel='all',L='it';
@@ -460,7 +535,9 @@ const render=()=>{
  $('#tabla').innerHTML=D.map(d=>`<tr><td data-l="${t.thDay}"><span><span class="dot" style="background:${d.hex}"></span><a href="#${d.id}">${d.short}</a></span></td><td data-l="${t.thZone}">${d.zone}</td><td data-l="${t.must}">${d.must}</td></tr>`).join('');
  const leg=g=>{if(!g)return'';const x=(g[0]?g[0]+' km · ':'')+(g[1]?g[1]+' '+t.min:'')+(g[2]?(g[1]?' · ':'')+g[2]:'');return `<span class="go${g[1]>35?' long':''}">${x}${g[1]>35?' · '+t.long:''}</span>`};
  const pics=(k,n)=>k?`<div class="phs">${k.map(z=>`<img class="ph" src="img/${z}.jpg" alt="${n}" loading="lazy">`).join('')}</div>`:'';
- $('#dias').innerHTML=D.map((d,i)=>`<article class="day" id="${d.id}" style="--c:${d.c}"><div class="cover"><img src="img/${COVER[d.id]}.jpg" alt="" loading="lazy"><h3>${d.name.split(' · ')[0]}<span class="sub">${d.name.split(' · ')[1]||''}</span></h3></div><p class="dsum" style="padding-top:18px">${d.sum}</p><ol class="st">${d.stops.map((s,j)=>`<li>${d.id==='d29'?`<span class="t">${s[0]}</span>`:'<span class="t pin"></span>'}<div><h4>${s[1]}${s[4]?`<span class="star">${t.imp}</span>`:''}</h4>${leg(s[2])}${pics(IMG[i][j],s[1])}${s[3]?`<p>${s[3]}</p>`:''}${s[7]?`<p class="walk"><b>${t.walk}</b> ${s[7]}</p>`:''}${s[5]?`<div class="warn">${s[5]}</div>`:''}</div></li>`).join('')}</ol></article>`).join('');
+ $('#dias').innerHTML=D.map((d,i)=>`<article class="day" id="${d.id}" style="--c:${d.c}"><div class="cover"><img src="img/${COVER[d.id]}.jpg" alt="" loading="lazy"><h3>${d.name.split(' · ')[0]}<span class="sub">${d.name.split(' · ')[1]||''}</span></h3></div><p class="dsum" style="padding-top:18px">${d.sum}</p><ol class="st">${d.stops.map((s,j)=>`<li>${d.id==='d29'?`<span class="t">${s[0]}</span>`:'<span class="t pin"></span>'}<div><h4>${s[1]}${s[4]?`<span class="star">${t.imp}</span>`:''}</h4>${leg(s[2])}${pics(IMG[i][j],s[1])}${s[3]?`<p>${s[3]}</p>`:''}${s[7]?`<p class="walk"><b>${t.walk}</b> ${s[7]}</p>`:''}${s[5]?`<div class="warn">${s[5]}</div>`:''}${MQ[i][j]?`<a class="mapbtn" href="${mapsURL(MQ[i][j])}" target="_blank" rel="noopener">➜ ${t.go}</a>`:''}</div></li>`).join('')}</ol>${EAT[i].length?`<div class="eat"><h4>${t.eatH}</h4><ul>${EAT[i].map(e=>`<li><a href="${mapsURL(e[3])}" target="_blank" rel="noopener">${e[0]}</a><br>${L==='it'?e[2]:e[1]}</li>`).join('')}</ul>${EATW[i]?`<div class="warn">${EATW[i][L==='it'?1:0]}</div>`:''}</div>`:''}</article>`).join('');
+ $('#food').innerHTML=FOOD.map(f=>`<div class="box food"><h3>${L==='it'?f[1]:f[0]}</h3><p style="margin:0">${L==='it'?f[3]:f[2]}</p><span class="where">${t.where} ${L==='it'?f[5]:f[4]}</span></div>`).join('');
+ drawWx();
  $('#toplist').innerHTML=TP.map((x,i)=>`<li style="--r:${[-2,1.5,-1,2,-1.5,1][i%6]}deg"><img src="img/${TK[i]}.jpg" alt="${x[0]}" loading="lazy"><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
  $('#extras').innerHTML=EX.map(e=>`<div class="box"><h3>${e[0]}</h3><p style="margin:0">${e[1]}</p></div>`).join('');
  const eur=n=>n.toLocaleString(L==='it'?'it-IT':'es-ES')+' €',r=(a,b)=>a===b?eur(a):eur(a)+'–'+eur(b);
@@ -480,13 +557,17 @@ const drawMap=()=>{
  h+=`<circle cx="${HOME[0]}" cy="${HOME[1]}" r="9" fill="#c8236b" stroke="#fff" stroke-width="3"/>`;
  h+=lab.map(l=>`<text x="${l[1]}" y="${l[2]}" text-anchor="${l[3]}" font-size="14" font-weight="700" fill="#13212b" style="paint-order:stroke;stroke:#fffdf8;stroke-width:4px;font-family:Outfit,sans-serif">${l[0]}</text>`).join('');
  $('#mapa').innerHTML=h;};
+const drawWx=()=>{const t=T[L],el=$('#wx');if(!el)return;if(!WXD){el.innerHTML=`<p>${t.wxLoad}</p>`;return}if(WXD==='err'){el.innerHTML=`<p>${t.wxErr}</p>`;return}
+ const trip=['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29'];const has=WXD[0]&&WXD[0].daily&&WXD[0].daily.time.some(d=>trip.includes(d));
+ const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString(L==='it'?'it-IT':'es-ES',{weekday:'short',day:'numeric'});
+ el.innerHTML=(has?'':`<p style="grid-column:1/-1;margin:0">${t.wxSoon}</p>`)+WXD.map((w,k)=>{const d=w.daily;const idx=d.time.map((x,i)=>i).filter(i=>has?trip.includes(d.time[i]):i<5);return `<div class="wxc"><h3>${WX[k][0]}</h3>${has?`<p class="small" style="color:#c3cfd3;margin:0 0 6px">${t.wxTrip}</p>`:''}${idx.map(i=>`<div class="wxr"><span>${fmt(d.time[i])}</span><span>${wxTxt(d.weather_code[i],L)}${d.precipitation_probability_max[i]>=30?' · '+d.precipitation_probability_max[i]+'% '+t.rain:''}</span><b>${Math.round(d.temperature_2m_min[i])}–${Math.round(d.temperature_2m_max[i])} °C</b></div>`).join('')}</div>`}).join('')};
 const setL=l=>{L=l;try{localStorage.setItem('gc-lang',l)}catch(e){}render();};
 try{L=localStorage.getItem('gc-lang')||'it'}catch(e){L='it'}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setL(b.dataset.lang);});
 $('#langfab').addEventListener('click',()=>setL(L==='it'?'es':'it'));
 $('#checklist').addEventListener('change',e=>{const i=e.target.id.slice(2);saved[i]=e.target.checked;try{localStorage.setItem('gc-check',JSON.stringify(saved))}catch(err){}});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap();});
-render();
+render();loadWx();
 }
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
