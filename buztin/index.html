@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Buztin, taller de cerámica</title>
+<meta name="description" content="Un taller de cerámica en 3D: modela barro con el dedo, píntalo y mira tu pieza en casa antes de hacerla de verdad.">
+<link rel="canonical" href="https://haizeacotore.es/buztin/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#8d7e6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buztin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buztin, taller de cerámica">
+<meta property="og:description" content="Un taller de cerámica en 3D: modela barro con el dedo, píntalo y mira tu pieza en casa antes de hacerla de verdad.">
+<meta property="og:url" content="https://haizeacotore.es/buztin/">
+<meta property="og:image" content="https://haizeacotore.es/buztin/og-buztin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Porcelana cruda para los mandos, tinta de manganeso y azul cobalto para lo activo. El color cálido lo pone el taller. */
+:root{color-scheme:light;--por:#fbfaf7;--por2:#eceae4;--ink:#231f1c;--ink2:#655e57;--line:#d6d2c9;--cob:#233c8c;--ok:#2f6b46;--mal:#a5301d;--ojo:#8a5a00}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#8d7e6b;color:var(--ink);font:500 16px/1.45 "Familjen Grotesk",system-ui,sans-serif;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+svg{width:24px;height:24px;display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:fixed;inset:0}#gl,#over{position:absolute;inset:0;width:100%;height:100%;display:block}#gl{touch-action:none;cursor:crosshair}#over{pointer-events:none}
+.pane{background:var(--por);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 22px rgba(43,28,16,.24)}
+</style>
+</head>
+<body>
+<main id="stage"><canvas id="gl" aria-label="Pieza de barro en 3D"></canvas><canvas id="over" aria-hidden="true"></canvas></main>
+
+<style>
+header{position:fixed;z-index:5;top:10px;left:10px;right:10px;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+header>*{pointer-events:auto}
+#brand{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px 0 5px;border-radius:6px;font-weight:700;font-size:21px;letter-spacing:-.02em}
+#brand svg{width:38px;height:38px}
+#tec{display:flex;height:48px;border-radius:6px;overflow-x:auto;scrollbar-width:none}
+#tec::-webkit-scrollbar{display:none}
+#tec button{flex:none;padding:0 15px;height:48px;font-weight:600;color:var(--ink2)}
+#tec button[aria-pressed=true]{background:var(--cob);color:#fff}
+#acts{margin-left:auto;display:flex;height:48px;border-radius:6px}
+#acts button{min-width:46px;height:48px;display:flex;gap:5px;align-items:center;justify-content:center;font-weight:600;font-size:15px}#bcorte{padding:0 13px 0 9px}
+#acts button:disabled{opacity:.28}
+#acts button[aria-pressed=true]{color:var(--cob);background:#e3e7f3}
+</style>
+<header>
+  <div id="brand" class="pane"><svg viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="5" fill="#233c8c"/><path d="M11 8v21M11 20c0-3.500 2.500-5.500 5.500-5.500S22 17 22 20.500 19.500 27 16.500 27 11 24 11 20.500M22.500 15H30l-7 12h7.500" fill="none" stroke="#fbfaf7" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Buztin</span></div>
+  <nav id="tec" class="pane" aria-label="Técnica"></nav>
+  <div id="acts" class="pane"></div>
+</header>
+
+<style>
+#tools{position:fixed;z-index:4;left:10px;top:68px;bottom:98px;width:82px;overflow-y:auto;border-radius:6px;scrollbar-width:none;overscroll-behavior:contain;align-self:start;height:max-content;max-height:calc(100% - 166px)}
+#tools::-webkit-scrollbar{display:none}
+#tools button{width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.1;font-weight:600;color:var(--ink)}
+#tools button[aria-pressed=true]{background:var(--cob);color:#fff}
+</style>
+<nav id="tools" class="pane" aria-label="Herramientas"></nav>
+
+<style>
+#opts{position:fixed;z-index:3;left:102px;bottom:98px;width:min(560px,calc(100% - 112px));border-radius:6px;padding:10px 14px 12px}
+#opts p{margin:0 0 6px;font-size:15px;line-height:1.35;color:var(--ink2)}#opts p b{color:var(--ink)}
+.row{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.sl{flex:1 1 220px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.sl output{font-variant-numeric:tabular-nums;color:var(--ink2);min-width:3.6em;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--cob);border:3px solid var(--por);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--cob);border:3px solid var(--por)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{min-height:44px;padding:0 14px;border-radius:5px;background:var(--por2);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--por)}
+.btn.pri{background:var(--cob);color:#fff}.btn.wide{width:100%}
+#meas{position:fixed;z-index:4;left:10px;right:10px;bottom:10px;height:78px;border-radius:6px;display:flex;overflow-x:auto;scrollbar-width:none}
+#meas::-webkit-scrollbar{display:none}
+#meas button{flex:none;padding:0 16px;font-weight:600;color:var(--cob);border-left:1px solid var(--por2);font-size:15px}#meas div{flex:1 0 auto;min-width:92px;padding:11px 14px;border-left:1px solid var(--por2)}#meas div:first-child{border:0}
+#meas span{display:block;font-size:13px;color:var(--ink2);white-space:nowrap}#meas b{font-size:20px;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}#meas b small{font-size:14px;font-weight:500}
+#meas .mal b{color:var(--mal)}#meas .ojo b{color:var(--ojo)}
+</style>
+<section id="opts" class="pane" aria-label="Ajustes de la herramienta"></section>
+<section id="usebar" class="pane" aria-label="Escena" hidden></section>
+<div id="float"><button id="lock" class="pane"></button><button id="arriba" class="pane">Desde arriba</button><button id="centre" class="pane" aria-label="Centrar la vista" title="Centrar la vista"></button></div>
+<section id="meas" class="pane" aria-label="Medidas del barro"></section>
+
+<style>
+#side{position:fixed;z-index:6;right:10px;top:130px;bottom:98px;width:350px;border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+#tabs{position:fixed;z-index:7;right:10px;top:68px;width:350px;height:56px;border-radius:6px;display:grid;grid-template-columns:repeat(5,auto)}
+#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;line-height:1.15;font-weight:600;color:var(--ink2);padding:0 2px}#tabs svg{width:22px;height:22px}
+#tabs [aria-pressed=true]{color:var(--cob);box-shadow:0 -3px 0 var(--cob) inset}
+#body{flex:1;overflow-y:auto;padding:16px;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
+#body h2{font-size:23px;line-height:1.12;margin:0 0 4px;letter-spacing:-.015em}#body h3{font-size:17px;margin:20px 0 6px;line-height:1.2}
+#body p{margin:0 0 10px;line-height:1.45}#body .q{color:var(--ink2);font-size:14.500px}
+#body ul{margin:0;padding:0 0 0 18px}#body li{margin:0 0 7px;line-height:1.4}
+.note{padding:10px 12px;border-radius:5px;background:#e3e7f3;margin:14px 0 10px!important;font-size:15px}.first{background:#e3e7f3;border-radius:5px;padding:12px!important;border:0!important;margin-bottom:6px}.two{margin-bottom:14px}.two button{flex:1}#body ol{margin:0 0 10px;padding-left:20px}#body ol li{margin-bottom:8px}.kiln{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:16px;font-weight:600;font-size:15px}.kiln input{width:22px;height:22px;accent-color:var(--cob)}.casa{color:var(--cob);font-weight:600}
+.proj{display:block;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}.proj b{display:block;font-size:18px;line-height:1.25}.proj span{color:var(--ink2);font-size:14.500px}
+.data{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 12px;font-size:15px}.data dt{color:var(--ink2)}.data dd{margin:0;font-weight:600}
+.prog{display:flex;gap:4px;margin:12px 0}.prog button{flex:1;height:28px;padding:11px 0;background:none}.prog i{display:block;height:6px;border-radius:3px;background:var(--line)}.prog .on i{background:var(--cob)}.prog .now i{background:var(--ink)}
+.chk{list-style:none;padding:0!important;margin:12px 0!important}.chk li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:baseline;padding:7px 0;margin:0!important;border-top:1px solid var(--por2);font-size:15px}.chk svg{width:20px;height:20px;align-self:center;color:var(--line)}.chk .ok svg{color:var(--ok)}.chk em{font-style:normal;color:var(--ink2);font-size:14px}.chk b{font-variant-numeric:tabular-nums}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.sw button{text-align:left;font-size:13.500px;line-height:1.2;font-weight:600;padding:0 0 6px;border-radius:5px;overflow:hidden}.sw i{display:block;height:44px;border-radius:5px;margin-bottom:5px;box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--por) inset,0 0 0 3px var(--cob)}.sw{padding:3px;align-items:start}
+.rep{list-style:none;padding:0!important}.rep li{padding:9px 12px;border-radius:5px;background:#f6eedd;font-size:15px}.rep .mal{background:#f7e2dc}.rep .bien{background:#e2efe5}
+.f{display:grid;grid-template-columns:1fr 110px;gap:8px 10px;align-items:center;margin:8px 0}.f input{height:44px;border:1px solid var(--line);border-radius:5px;background:#fff;padding:0 10px;font-size:16px;width:100%}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:7px 4px;text-align:right;border-top:1px solid var(--por2)}td:first-child,th:first-child{text-align:left}th{font-size:13.500px;color:var(--ink2);font-weight:500}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shelf img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;display:block}.shelf b{display:block;font-size:15px;margin:4px 0;overflow-wrap:anywhere}.shelf .btn{padding:0 10px;font-size:14px}
+.stages{display:grid;gap:6px}.stages button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.stages .now{background:var(--ink);color:var(--por)}.stages small{font-weight:500;font-size:13.500px;opacity:.8;text-align:right}
+#toast{position:fixed;z-index:9;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:440px;top:70px;transform:translateY(-14px);padding:11px 16px;border-radius:6px;background:var(--ink);color:var(--por);font-size:15px;line-height:1.35;opacity:0;pointer-events:none;transition:.2s}#toast.on{opacity:1;transform:none}
+#float{position:fixed;z-index:3;left:102px;top:68px;display:flex;gap:8px;flex-wrap:wrap}#float button{height:44px;padding:0 12px;border-radius:6px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:15px}#lock svg{width:21px;height:21px}#lock[aria-pressed=true]{background:var(--ink);color:var(--por)}
+#usebar{position:fixed;z-index:4;left:10px;bottom:10px;width:min(680px,calc(100% - 366px));border-radius:6px;padding:10px;display:grid;gap:8px}#usebar .scr{overflow-x:auto;scrollbar-width:none}#usebar .scr .seg{flex-wrap:nowrap}#usebar .scr button{flex:none}#usebar button.pri{background:var(--cob);color:#fff}
+.use #tools,.use #opts,.use #meas,.use #float,.use #stepbar{display:none!important}.use #side{bottom:10px}
+#usebar p{margin:0;font-size:15px;font-weight:600}
+.pal{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:4px 0}.pal>button:not(.btn){width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.18) inset}.pal>button:not(.btn)[aria-pressed=true]{box-shadow:0 0 0 2px var(--por),0 0 0 5px var(--cob)}.pal .btn{min-height:38px}.pal .btn[aria-pressed=true]{background:var(--ink);color:var(--por)}
+input[type=color]{width:44px;height:38px;padding:0;border:1px solid var(--line);border-radius:5px;background:none}.cust{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:600;font-size:15px}.cust input{width:110px;height:44px}
+details{border-top:1px solid var(--line);margin-top:12px}details+details{margin-top:0}details>div{padding-bottom:14px}.stages{margin-top:10px}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;min-height:48px;font-weight:700;font-size:17px;line-height:1.2}summary::after{content:'+';font-size:22px;font-weight:500;color:var(--cob)}[open]>summary::after{content:'−'}summary::-webkit-details-marker{display:none}.sw .nil{background:linear-gradient(135deg,var(--por2) 48%,var(--mal) 48% 52%,var(--por2) 52%)}
+#dlg{border:0;border-radius:8px;padding:20px;max-width:min(400px,calc(100% - 32px));color:var(--ink);background:var(--por);box-shadow:0 20px 60px rgba(30,18,8,.45)}#dlg::backdrop{background:rgba(43,31,22,.45)}#dlg h2{margin:0 0 8px;font-size:22px;line-height:1.15}#dlg p{margin:0 0 16px}#dlg input{width:100%;height:46px;border:1px solid var(--line);border-radius:5px;padding:0 12px;font-size:16px;margin:0 0 16px;background:#fff}#dlg .row{justify-content:flex-end}
+#bpanel{display:none}#stepbar{display:none}
+@media (max-width:1180px){#side,#tabs{width:320px}#tec button{padding:0 11px;font-size:15px}#brand span{display:none}#brand{padding:0 5px}#usebar{width:calc(100% - 350px)}}
+@media (max-width:899px){
+ header{flex-wrap:wrap;gap:8px}#tec{order:3;width:100%;flex:none;height:44px}#tec button{height:44px;flex:1 0 auto;padding:0 12px}#brand span{display:inline}#brand{padding:0 12px 0 5px}
+ #tools{top:122px;width:66px}#tools button{height:56px;font-size:13px}
+ #tabs{right:0;left:0;top:auto;bottom:0;width:auto;height:58px;border-radius:0;grid-template-columns:repeat(5,1fr);padding:0 4px;box-shadow:0 -1px 0 var(--line)}
+ #meas{height:42px;bottom:64px}#meas div{display:flex;align-items:center;gap:5px;padding:0 11px;min-width:0;flex:1 0 auto}#meas b{font-size:16px}#meas span,#meas b small{font-size:13px}
+ #opts{left:10px;width:calc(100% - 20px);bottom:112px;padding:8px 12px 6px}#opts p{font-size:14.500px;margin:0 0 2px}.sl{flex:1 1 140px;grid-template-columns:1fr auto;gap:0 8px}.sl input{grid-row:2;grid-column:1/3;height:32px}#body .sl{margin-bottom:6px}
+ #side{left:0;right:0;width:auto;top:auto;bottom:58px;height:min(64%,560px);border-radius:12px 12px 0 0;transform:translateY(115%);transition:transform .22s;visibility:hidden}#side.on{transform:none;visibility:visible}.use #side{bottom:58px}
+ #float{left:86px;right:10px;top:176px;justify-content:flex-end}#toast{top:228px;left:86px;right:10px}#usebar{width:calc(100% - 20px);bottom:66px}
+ #stepbar{display:flex;position:fixed;z-index:3;top:122px;left:86px;right:10px;min-height:44px;border-radius:6px;padding:7px 8px 7px 12px;align-items:center;gap:8px;text-align:left;font-size:14.500px;line-height:1.25}#stepbar span{flex:1}#stepbar b{display:block}#stepbar em{font-style:normal;color:var(--ink2)}
+}
+@media (max-width:420px){#float button{padding:0 9px;gap:5px;font-size:14px}}
+@media (max-height:520px) and (min-width:560px){#opts p{display:none}}
+</style>
+<button id="stepbar" class="pane" hidden></button>
+<nav id="tabs" class="pane" aria-label="Secciones"></nav>
+<aside id="side" class="pane" aria-label="Panel"><div id="body"></div></aside>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><form method="dialog"><h2></h2><p></p><input id="dname" hidden maxlength="40" autocomplete="off"><div class="row"><button class="btn" value="no">Cancelar</button><button class="btn pri" value="si"></button></div></form></dialog>
+<noscript>Este taller necesita JavaScript.</noscript>
+<script type="module">
+import('./js/ui.js').catch(e => { console.error(e); const t = document.getElementById('toast'); t.textContent = /webgl2/.test(e.message) ? 'Este navegador no puede dibujar en 3D (falta WebGL 2). Prueba con Chrome o Safari actualizados.' : 'El taller no ha podido abrirse. Recarga la página.'; t.className = 'on'; });
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
