@@ -8,6 +8,7 @@ import { Renderer } from './render.js';
 import { lathe, curve } from './props.js';
 import { BODY, FIRM, GLAZE, FINISH, VARNISH, lin, AIR, STAGE, STAGES, TOOLS, WTOOLS, TECH } from './data.js';
 import { buildUse } from './use.js';
+import { COMBOS } from './absurdo.js';
 import { section, pdf } from './ficha.js';
 import { PROJECTS, REFS } from './projects.js';
 import * as store from './store.js';
@@ -16,7 +17,7 @@ const cv = document.getElementById('gl'), ov = document.getElementById('over'), 
 const low = matchMedia('(pointer:coarse)').matches;
 export const A = {
   clay: new Clay(), wheel: null, tec: 'libre', tool: 'pulgar', opt: { aguja: 'cortar', alambre: 'quitar', churro: 'anillo', pieza: 'mover' },
-  R: 1.8, power: .55, base: .8, guide: .8, coil: .6, tilt: 0, speed: .75, moist: .85, gravity: true, stage: 'humeda', kiln: false, slow: true, cracks: 0, body: 'aireb', glaze: 'ninguno', custom: '#4d8fae', finish: 'propio', cover: 'esmalte', varnish: 'satin', dip: 'no', dipH: .7, speck: false, paint: '#344f8f', preview: false, lock: false, use: null, useSeed: 1, metal: 'mezcla', stamps: [], rings: 0,
+  R: 1.8, power: .55, base: .8, guide: .8, coil: .6, tilt: 0, speed: .75, moist: .85, gravity: true, stage: 'humeda', kiln: false, slow: true, cracks: 0, body: 'aireb', glaze: 'ninguno', custom: '#4d8fae', finish: 'propio', cover: 'esmalte', varnish: 'satin', dip: 'no', dipH: .7, speck: false, paint: '#344f8f', preview: false, lock: false, use: null, useSeed: 1, gag: Math.floor(Math.random() * COMBOS), metal: 'mezcla', stamps: [], rings: 0,
   cut: false, dims: true, ghostOn: true, proj: null, step: 0, ref: 'no', real: {}, m: null, st: { risk: 0, tip: 0, y: 0 }, pz: 1, undo: [], redo: [], sel: -1, name: ''
 };
 export const R = new Renderer(cv, low);
@@ -114,14 +115,16 @@ export function photo() { R.draw(scene()); return new Promise(r => cv.toBlob(r, 
 export const shrinkNow = () => BODY[A.body].shrink * stage().f, toFired = () => (1 - BODY[A.body].shrink) / (1 - shrinkNow());
 let camBack = null;
 /** Coloca la pieza, a su tamaño ya cocido, en una escena de casa. No cambia el barro. */
+export const wideUse = () => { const F = R.free || [600, 500]; return F[0] / F[1] > 1.05; };
 export function enterUse(kind, stay) {
+  if (kind === 'cafe' && !stay) A.gag = (A.gag + 1) % COMBOS;
   if (!A.clay.nv) return; if (!A.use) camBack = { ...R.cam }; const c = A.m.b, k = toFired(), cx = (c.min[0] + c.max[0]) / 2, cz = (c.min[2] + c.max[2]) / 2, src = A.clay.pos, p = new Float32Array(src.length);
   // Si tiene asa, se gira para que quede a la derecha, como se deja una taza en la mesa
   let bx = 0, bz = 0, n = 0; for (let j = 0; j < src.length; j += 3) if (src[j + 1] < A.m.h * .12) { bx += src[j]; bz += src[j + 2]; n++; } bx /= n || 1; bz /= n || 1; let far = 0, fj = 0, mean = 0; for (let j = 0; j < src.length; j += 3) { const q = Math.hypot(src[j] - bx, src[j + 2] - bz); mean += q; if (q > far) { far = q; fj = j; } } mean /= src.length / 3;
   const rot = kind === 'cafe' && far > mean * 1.5 && !A.wheel ? Math.atan2(src[fj + 2] - bz, src[fj] - bx) - .3 : 0, cs = Math.cos(rot), sn = Math.sin(rot); for (let j = 0; j < p.length; j += 3) { const X = (src[j] - cx) * k, Z = (src[j + 2] - cz) * k; p[j] = X * cs + Z * sn; p[j + 1] = src[j + 1] * k; p[j + 2] = Z * cs - X * sn; }
-  const u = buildUse(kind, R, p, A.clay.idx, A.useSeed, A.metal); u.k = k; u.objM = M.frame([cs, 0, -sn], [0, 1, 0], [sn, 0, cs], [-(cx * cs + cz * sn) * k, 0, -(cz * cs - cx * sn) * k], k); A.useData = u; A.use = kind; A.cut = false; ui.use?.(); if (!stay) frameUse(); paint(); if (u.note) say(u.note);
+  const u = buildUse(kind, R, p, A.clay.idx, A.useSeed, A.metal, A.gag, wideUse()); u.k = k; u.objM = M.frame([cs, 0, -sn], [0, 1, 0], [sn, 0, cs], [-(cx * cs + cz * sn) * k, 0, -(cz * cs - cx * sn) * k], k); A.useData = u; A.use = kind; A.cut = false; ui.use?.(); if (!stay) frameUse(); paint(); if (u.note) say(u.note);
 }
-export function frameUse() { const u = A.useData, c = R.cam, F = R.free || [600, 500], hh = cv.clientHeight || 600, w = A.m.dia * u.k, H = u.H + (A.use === 'lapices' ? u.tall || 0 : A.use === 'flores' ? clamp(u.H * 1.2, 12, 22) * 1.3 : A.use === 'vela' ? 3 : 0); c.tx = c.tz = 0; c.ty = H * .5; c.az = .3; c.el = A.use === 'joyas' || A.use === 'fruta' ? .62 : A.use === 'cafe' ? .44 : .2; c.dist = clamp(Math.max((H + w * .4 + 5) * hh / F[1], (w + 9) * hh / F[0]) / (2 * Math.tan(c.fov / 2)) * 1.15, 24, 74); paint(); }
+export function frameUse() { const u = A.useData, c = R.cam, F = R.free || [600, 500], hh = cv.clientHeight || 600, w = A.use === 'cafe' ? (wideUse() ? A.m.dia * u.k + 32 : A.m.dia * u.k + 14) : A.m.dia * u.k, cafe = A.use === 'cafe', H = u.H + (A.use === 'lapices' ? u.tall || 0 : A.use === 'flores' ? clamp(u.H * 1.2, 12, 22) * 1.3 : A.use === 'vela' ? 3 : 0); c.tx = c.tz = 0; c.ty = H * .5; c.az = .3; c.el = A.use === 'joyas' || A.use === 'fruta' ? .62 : A.use === 'cafe' ? .44 : .2; c.dist = clamp(Math.max((H + w * .4 + 5) * hh / F[1], (w + 9) * hh / F[0]) / (2 * Math.tan(c.fov / 2)) * 1.15, 24, cafe && !wideUse() ? 96 : 74); if (cafe) { c.az = wideUse() ? .12 : .05; c.ty = H * .5 + .5; } paint(); }
 export function leave() { if (!A.use) return; A.use = null; A.useData = null; if (camBack) Object.assign(R.cam, camBack); ui.use?.(); paint(); }
 function steam(w) {
   const u = A.useData; if (!u?.steam) return; const [x, y, z, r] = u.steam, t = calm.matches ? 2 : performance.now() / 1000; for (let i = 0; i < 3; i++) for (let k = 0; k < 26; k++) { const f = ((k / 26 + t * .045 + i * .013) % 1), h = f * (9 + i * 2), q = R.project([x + (i - 1) * r * .45 + Math.sin(f * 5 + t * .7 + i * 2) * (.3 + f * 1.5), y + .3 + h, z + Math.cos(f * 4 + i + t * .5) * .6]), R0 = (.5 + f * 1.5) * R.view.h / (2 * R.view.t * q[2]), a = .085 * Math.sin(Math.PI * Math.min(1, f * 1.05)), g = g2.createRadialGradient(q[0], q[1], 0, q[0], q[1], R0); g.addColorStop(0, `rgba(255,250,240,${a.toFixed(3)})`); g.addColorStop(1, 'rgba(255,250,240,0)'); g2.fillStyle = g; g2.fillRect(q[0] - R0, q[1] - R0, R0 * 2, R0 * 2); }
@@ -273,7 +276,7 @@ cv.addEventListener('pointermove', e => {
 /** Si el dedo cae a unos milímetros del barro, se cuenta como si lo tocara. */
 let shiftBy = [0, 0]; const plus = p => [p[0] + shiftBy[0], p[1] + shiftBy[1]];
 function snapTo(p, R0) { if (['alambre', 'churro', 'rodillo'].includes(A.tool) || (A.tool === 'aguja' && A.opt.aguja === 'cortar')) return null; for (let r = 7; r <= R0; r += 7) for (let i = 0; i < 12; i++) { const q = [p[0] + r * Math.cos(i * .5236), p[1] + r * Math.sin(i * .5236)]; if (pick(...q)) return [q[0] + 4 * Math.cos(i * .5236), q[1] + 4 * Math.sin(i * .5236)]; } return null; }
-const turn = (dx, dy) => { const c = R.cam; c.az -= dx * .0075; c.el = clamp(c.el + dy * .0065, A.use ? .04 : -.35, A.use ? 1.3 : 1.5); if (A.use) { c.az = clamp(c.az, -1, 1); c.dist = Math.min(c.dist, 74); } };
+const turn = (dx, dy) => { const c = R.cam; c.az -= dx * .0075; c.el = clamp(c.el + dy * .0065, A.use ? .04 : -.35, A.use ? 1.3 : 1.5); if (A.use) { c.az = clamp(c.az, -1, 1); c.dist = Math.min(c.dist, A.use === 'cafe' ? 96 : 74); } };
 const up = e => { if (!pts.delete(e.pointerId)) return; if (stroke) end(e.type === 'pointercancel'); if (!pts.size) orbit = null; else orbit = { k: 1 }; paint(); };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', () => { hover = null; paint(); }); cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('wheel', e => { e.preventDefault(); R.cam.dist = clamp(R.cam.dist * Math.exp(e.deltaY * .0012), 9, 110); paint(); }, { passive: false });

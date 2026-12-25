@@ -2,6 +2,7 @@
 // leyendo su relieve para que cada objeto se apoye donde le toca.
 import { V, M, clamp, sat } from './math.js';
 import { lathe, curve } from './props.js';
+import { absurd } from './absurdo.js';
 
 /* ---------- Geometría ---------- */
 const mesh = () => ({ pos: [], nor: [], idx: [] });
@@ -74,12 +75,13 @@ export const USES = { joyas: { n: 'Joyas en el tocador' }, lapices: { n: 'Lapice
 export const JEWEL = { mezcla: 'Mezcla', oro: 'Oro', plata: 'Plata' };
 
 /** Prepara una escena. Devuelve lista de objetos, luz, humo y un aviso si algo no encaja. */
-export function buildUse(kind, R, pos, idx, seed = 1, metal = 'mezcla') {
+export function buildUse(kind, R, pos, idx, seed = 1, metal = 'mezcla', gag = 0, wide = true) {
   buildSets(R); let s = (seed * 7919 + 13) % 2147483647; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 4; i++) rnd();
-  const r = new Relief(pos, idx), out = { list: [], H: r.H, note: '' }, G = {}, group = (k, o) => G[k] ||= { m: mesh(), ...o }, b = r.basin, ALL = 8; for (let i = 0; i < 16; i++) R.static('x' + i, null);
+  const r = new Relief(pos, idx), out = { list: [], H: r.H, note: '' }, G = {}, group = (k, o) => G[k] ||= { m: mesh(), ...o }, b = r.basin, ALL = 8; for (let i = 0; i < 40; i++) R.static('x' + i, null);
   const depth = b ? b.spill - b.floor : 0, base = (...a) => a.flat();
   if (kind === 'cafe') {
-    out.list = base(KITCHEN, [{ k: 'uMoka', kind: 8 }, { k: 'uMokaH', kind: 13, tint: [.03, .026, .024], rough: .2 }, { k: 'uBoard', kind: 4 }, { k: 'uSpoon', kind: 10, tint: SILVER, rough: .2 }, { k: 'uDish', kind: 6, tint: [.60, .56, .48] }, { k: 'uCookies', kind: 13, tint: [.46, .25, .10], rough: 1 }, { k: 'uCloth', kind: 13, tint: [.10, .135, .21], rough: 1 }]);
+    out.list = base(KITCHEN, [{ k: 'uMoka', kind: 8 }, { k: 'uMokaH', kind: 13, tint: [.03, .026, .024], rough: .2 }, { k: 'uBoard', kind: 4 }, { k: 'uSpoon', kind: 10, tint: SILVER, rough: .2 }].filter(o => wide || !['uSpoon', 'uBoard', 'uMoka', 'uMokaH'].includes(o.k)));
+    out.menu = absurd(gag, r.rad, wide, group);
     if (depth > 1) { const y = b.floor + depth * .84; group('cafe', { kind: 12 }).m = r.liquid(y); out.steam = [r.cx, y, r.cz, r.rad]; } else out.note = 'Esta pieza no tiene hueco para un líquido, así que la ves sin café.';
   } else if (kind === 'fruta') {
     out.list = base(KITCHEN, [{ k: 'uMoka', kind: 8 }, { k: 'uMokaH', kind: 13, tint: [.03, .026, .024], rough: .2 }, { k: 'uBoard', kind: 4 }, { k: 'uCloth', kind: 13, tint: [.10, .135, .21], rough: 1 }]);
@@ -124,6 +126,6 @@ export function buildUse(kind, R, pos, idx, seed = 1, metal = 'mezcla') {
     if (A > 1.6) for (let i = 0; i < 2; i++) { const S = disc(.32, r.c, d => -Math.sqrt(Math.max(0, .1 - d * d))), p = spot(S, 40, .4); if (p) { const y = r.rest(p.x, p.z, S); put(pearl, ball(.32, 12), place([p.x, y, p.z])); put(met(0), tube([[0, 0, 0], [.95, -.1, 0]], .035, 6), M.rotY(rnd() * 6, [p.x, y, p.z])); } }
     if (!done) { for (let i = 0; i < 3; i++) ring(.92, .13, place([r.cx + 3 + i * 2.6 + r.rad, .13, 5 + i * 1.3], [0, 1, 0], i * 2), i, i % 3); out.note = 'No he encontrado un hueco donde quepa un anillo, así que los dejo al lado.'; }
   }
-  let i = 0; for (const g of Object.values(G)) if (g.m.idx.length) { if (i >= 16) break; const k = 'x' + i++; R.static(k, g.m); out.list.push({ k, kind: g.kind, tint: g.tint, rough: g.rough, cast: g.cast, m: g.at ? M.rotY(0, g.at) : undefined }); }
+  let i = 0; for (const g of Object.values(G)) if (g.m.idx.length) { if (i >= 40) break; const k = 'x' + i++; R.static(k, g.m); out.list.push({ k, kind: g.kind, tint: g.tint, rough: g.rough, cast: g.cast, m: g.at ? M.rotY(0, g.at) : undefined }); }
   out.r = r.rad; out.cap = b ? b.v * r.c ** 2 : 0; return out;
 }
