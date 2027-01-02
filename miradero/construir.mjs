@@ -3,7 +3,7 @@ import fs from 'fs';import crypto from 'crypto';import path from 'path';import {
 const D=path.dirname(fileURLToPath(import.meta.url));
 const C={ENTRIES:'id term cat sub em short tech reg ex syn ant rel etim conf',BUILDINGS:'id name zone em location year architect style orig now history look terms',SPECIES:'id common sci eus cat em desc leaf bark flower fruit bloom habitat curio uses ecology similar',MYTHOLOGY:'id name group em desc domain lugar legend curio rel lugares',CULTURE:'id name group em desc quees donde como curio rel',EUSKERA:'id eu es group nota ejemplo',TOPONYMS:'id name significado teorias curio'};
 const LISTA=new Set('ex syn ant rel conf look terms similar lugares'.split(' '));
-const html=fs.readFileSync(path.join(D,'index.html'),'utf8');const L=html.split('\n');
+const html=fs.readFileSync(path.join(D,'app.jsx'),'utf8');const L=html.split('\n');
 const base={};for(const n in C){const i=L.findIndex(l=>l.startsWith('const '+n+' = ['));let j=i;while(!/^\];/.test(L[j]))j++;base[n]=new Function('return '+L.slice(i,j+1).join('\n').replace('const '+n+' = ','').replace(/;\s*$/,''))()}
 const gr=n=>new Function('return '+html.match(new RegExp('const '+n+' = (\\[.*?\\]);'))[1])();
 const G={MYTHOLOGY:gr('MYTH_GROUPS'),CULTURE:gr('CULTURE_GROUPS'),EUSKERA:gr('EUSKERA_GROUPS')};
