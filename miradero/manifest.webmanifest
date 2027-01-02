@@ -1,0 +1,37 @@
+{
+ "name": "Miradero · el nombre de las cosas",
+ "short_name": "Miradero",
+ "lang": "es",
+ "id": "/miradero/",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#EFE4CC",
+ "theme_color": "#EFE4CC",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
