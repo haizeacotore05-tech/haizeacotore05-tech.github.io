@@ -4,36 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Miradero · el nombre de las cosas</title>
-<meta name="theme-color" content="#EFE4CC">
+<meta name="theme-color" content="#E7DECF">
 <meta name="apple-mobile-web-app-title" content="Miradero">
 <meta name="description" content="Aprende a mirar Bilbao con nombre propio: arquitectura, naturaleza, mitología y palabras, con fichas nuevas cada semana.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Mrs+Saint+Delafield&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#EFE4CC; --paper2:#E6D8B8; --card:#FBF5E6;
-  --ink:#241F16; --ink2:#504A39; --ink3:#8C846D;
-  --verde:#1F4B3D; --verde2:#153A2E; --verde3:#2F7D5E;
-  --pizarra:#504A39;
-  --laton:#A3702E; --laton2:#2F7D5E;
-  --chrome:linear-gradient(180deg,#FFFDF6,#E6D8B8 48%,#C7B583 52%,#F2E6C9);
-  --line:#D8C596; --line2:#E3D4A3;
-  --rojo:#C23B3B;
-  --glow:rgba(163,112,46,.45);
-  --shadow:0 2px 10px rgba(80,58,20,.08);
-  /* acentos discretos de sección, usados solo como detalle fino (no como bloques de color) */
-  --c-arq:#B05A2A; --c-nat:#2F7D5E; --c-voc:#2A6F8E; --c-bil:#1F4B3D; --c-myth:#6B4F8E; --c-cultura:#B0432F;
-  --mono:"Space Mono",monospace;
+  --paper:#E7DECF; --paper2:#DDD3C1; --card:#F6F1E6;
+  --ink:#1C1814; --ink2:#5C5349; --ink3:#756B5D;
+  --verde:#2F4A32; --verde2:#22372A; --verde3:#566845;
+  --pizarra:#4A4A3C;
+  --laton:#5E6438; --laton2:#5E6F4B;
+  --chrome:none;
+  --line:#C9BFAE; --line2:#D6CCBA;
+  --rojo:#8E4630;
+  --glow:rgba(47,74,50,.4);
+  --shadow:none;
+  --c-arq:#6B5238; --c-nat:#566845; --c-voc:#55665F; --c-bil:#2F4A32; --c-myth:#5B5A6B; --c-cultura:#7A5A3C;
+  --script:"Mrs Saint Delafield",cursive;
+  --mono:"EB Garamond",Georgia,serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   background:var(--paper);
   color:var(--ink);
-  font-family:"Spectral",Georgia,serif;
+  font-family:"Archivo",Georgia,serif;
   font-weight:400;
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
@@ -101,7 +101,7 @@ body{
 @keyframes swayL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-4deg)}}
 @keyframes swayR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.tree-anim g{animation:none}}
-.display{font-family:"Fraunces",Georgia,serif}
+.display{font-family:"EB Garamond",Georgia,serif}
 .eyebrow{
   font-family:var(--mono);
   text-transform:uppercase;
@@ -127,7 +127,7 @@ a{color:var(--verde3)}
 }
 .brand{display:flex;align-items:baseline;gap:9px}
 .brand .mark{
-  font-family:"Fraunces",serif;font-weight:600;font-size:22px;letter-spacing:.01em;color:var(--verde);
+  font-family:"EB Garamond",serif;font-weight:600;font-size:22px;letter-spacing:.01em;color:var(--verde);
 }
 .brand .sub{font-size:11px;color:var(--ink3);letter-spacing:.14em;text-transform:uppercase}
 .iconbtn{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);
@@ -155,7 +155,7 @@ a{color:var(--verde3)}
 .page-fade{animation:pageIn .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.page-fade{animation:none}}
-h1.page{font-family:"Fraunces",serif;font-weight:600;font-size:36px;line-height:1.04;margin:8px 0 4px;letter-spacing:-.014em}
+h1.page{font-family:"EB Garamond",serif;font-weight:600;font-size:36px;line-height:1.04;margin:8px 0 4px;letter-spacing:-.014em}
 .lede{color:var(--ink2);font-size:16px;max-width:58ch;margin:10px 0 28px;line-height:1.6}
 .hr{height:1px;background:var(--line);border:0;margin:30px 0}
 .dotline{height:1px;background:var(--line);border:0;margin:28px 0}
@@ -184,7 +184,7 @@ h1.page{font-family:"Fraunces",serif;font-weight:600;font-size:36px;line-height:
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
 .streak-badge{background:var(--chrome);border:1px solid var(--line);color:#6B4A1E;font-weight:700;font-size:12.5px;
   font-family:var(--mono);padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.hero h2{font-family:"Fraunces",serif;font-weight:600;font-size:38px;line-height:1.04;margin:14px 0 14px;max-width:15ch;letter-spacing:-.016em}
+.hero h2{font-family:"EB Garamond",serif;font-weight:600;font-size:38px;line-height:1.04;margin:14px 0 14px;max-width:15ch;letter-spacing:-.016em}
 .hero p{color:var(--ink2);margin:0;font-size:15.5px;max-width:48ch;line-height:1.65}
 
 .daily{display:flex;gap:11px;margin-top:4px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
@@ -195,7 +195,7 @@ h1.page{font-family:"Fraunces",serif;font-weight:600;font-size:36px;line-height:
 .daily-item:active{background:var(--paper2);border-color:var(--verde3)}
 .daily-item .dcode{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--laton);font-weight:700}
 .daily-item .demoji{font-size:24px;line-height:1;margin:2px 0}
-.daily-item .t{font-family:"Fraunces",serif;font-weight:600;font-size:15px;line-height:1.2}
+.daily-item .t{font-family:"EB Garamond",serif;font-weight:600;font-size:15px;line-height:1.2}
 .daily-item .s{font-size:9.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
 
 .panel-list{display:flex;flex-direction:column;margin-top:2px}
@@ -210,7 +210,7 @@ h1.page{font-family:"Fraunces",serif;font-weight:600;font-size:36px;line-height:
 .panel-row .ic{color:var(--ink);display:flex;width:30px;align-items:center;justify-content:center;flex:none}
 .panel-row .ic svg{width:26px;height:26px;display:block}
 .panel-row .tx{min-width:0}
-.panel-row .nm{font-family:"Fraunces",serif;font-weight:600;font-size:16.5px}
+.panel-row .nm{font-family:"EB Garamond",serif;font-weight:600;font-size:16.5px}
 .panel-row .ds{font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.3}
 .panel-row .arr2{margin-left:auto;color:var(--laton);font-size:16px;font-weight:700;flex:none}
 
@@ -223,7 +223,7 @@ h1.page{font-family:"Fraunces",serif;font-weight:600;font-size:36px;line-height:
   background:var(--verde3);transform:scaleY(0);transform-origin:center;transition:transform .22s cubic-bezier(.3,1.4,.4,1)}
 .entry:active::before{transform:scaleY(1)}
 .entry .em{display:none}
-.entry .term{font-family:"Fraunces",serif;font-weight:600;font-size:17px;line-height:1.2}
+.entry .term{font-family:"EB Garamond",serif;font-weight:600;font-size:17px;line-height:1.2}
 .entry .gloss{font-size:13px;color:var(--ink2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .entry .star{margin-left:auto;color:var(--ink3);font-size:18px;flex:none}
 .entry .star.on{color:var(--laton)}
@@ -259,7 +259,7 @@ h1.page{font-family:"Fraunces",serif;font-weight:600;font-size:36px;line-height:
 svg .hot{cursor:pointer}
 svg .pin{fill:var(--card);stroke:var(--pizarra);stroke-width:1.5}
 svg .pin.act{fill:var(--laton2);stroke:var(--verde)}
-svg .pinnum{font-family:"Spectral",serif;font-size:11px;font-weight:600;fill:var(--pizarra);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg .pinnum{font-family:"Archivo",serif;font-size:11px;font-weight:600;fill:var(--pizarra);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 svg .pinnum.act{fill:var(--paper)}
 svg .lead{stroke:var(--pizarra);stroke-width:1;stroke-dasharray:2 2;opacity:.5}
 .plate-legend{display:grid;gap:7px;margin-top:12px}
@@ -267,13 +267,13 @@ svg .lead{stroke:var(--pizarra);stroke-width:1;stroke-dasharray:2 2;opacity:.5}
 .leg.act{border-color:var(--verde);background:#eef2ee}
 .leg .n{width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid var(--pizarra);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
 .leg.act .n{background:var(--laton2);border-color:var(--verde);color:var(--paper)}
-.leg .nm{font-family:"Fraunces",serif;font-weight:600;font-size:14.5px}
+.leg .nm{font-family:"EB Garamond",serif;font-weight:600;font-size:14.5px}
 .leg .ds{font-size:12.5px;color:var(--ink2)}
 
 /* building ficha */
 .look-list{display:grid;gap:9px;counter-reset:look}
 .look{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-.look .lk-n{counter-increment:look;flex:none;font-family:"Fraunces",serif;color:var(--laton);font-weight:600;font-size:15px}
+.look .lk-n{counter-increment:look;flex:none;font-family:"EB Garamond",serif;color:var(--laton);font-weight:600;font-size:15px}
 .look .lk-n::before{content:counter(look)}
 
 /* buttons */
@@ -321,7 +321,7 @@ svg .lead{stroke:var(--pizarra);stroke-width:1;stroke-dasharray:2 2;opacity:.5}
 .fc.flip .fc-inner{transform:rotateY(180deg)}
 .fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
 .fc-back{transform:rotateY(180deg)}
-.fc-face .big{font-family:"Fraunces",serif;font-weight:600;font-size:30px;line-height:1.1}
+.fc-face .big{font-family:"EB Garamond",serif;font-weight:600;font-size:30px;line-height:1.1}
 .fc-face .em{font-size:46px;margin-bottom:8px}
 .fc-face .cue{color:var(--ink3);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
 .fc-face .def{font-size:16px;color:var(--ink);max-width:34ch}
@@ -337,7 +337,7 @@ svg .lead{stroke:var(--pizarra);stroke-width:1;stroke-dasharray:2 2;opacity:.5}
 .memo-front{background:var(--pizarra);color:var(--paper)}
 .memo-front svg{width:22px;height:22px;opacity:.55}
 .memo-back{background:var(--card);border:1.5px solid var(--line);transform:rotateY(180deg);color:var(--ink);
-  font-weight:600;font-size:11.5px;line-height:1.25;font-family:"Fraunces",serif}
+  font-weight:600;font-size:11.5px;line-height:1.25;font-family:"EB Garamond",serif}
 .memo-card.matched .memo-back{border-color:var(--verde3);color:var(--verde3);background:color-mix(in srgb, var(--verde3) 8%, var(--card))}
 
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
@@ -356,7 +356,7 @@ svg .lead{stroke:var(--pizarra);stroke-width:1;stroke-dasharray:2 2;opacity:.5}
 
 /* progress */
 .stat{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px;text-align:center}
-.stat .num{font-family:"Fraunces",serif;font-weight:600;font-size:26px;line-height:1}
+.stat .num{font-family:"EB Garamond",serif;font-weight:600;font-size:26px;line-height:1}
 .stat .lb{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-top:4px}
 .bar{height:8px;background:var(--paper2);border-radius:6px;overflow:hidden}
 .bar > i{display:block;height:100%;background:var(--verde);border-radius:6px}
@@ -406,13 +406,104 @@ svg .pinnum.act{fill:var(--paper)}
 .leg.act .n{background:var(--verde2);border-color:var(--verde)}
 .nov{margin:30px 0 0;padding:22px 0 18px;border-top:1px solid var(--verde);border-bottom:1px solid var(--line)}
 .nov section+section{margin-top:26px;padding-top:22px;border-top:1px solid var(--line2)}
-.nov h3{font-family:"Fraunces",serif;font-weight:600;font-size:25px;line-height:1.1;margin:10px 0 4px;color:var(--verde)}
+.nov h3{font-family:"EB Garamond",serif;font-weight:600;font-size:25px;line-height:1.1;margin:10px 0 4px;color:var(--verde)}
 .nov p{margin:0 0 12px;color:var(--ink2)}
-.nov-l button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:44px;padding:9px 0;background:none;border:0;border-top:1px solid var(--line2);font:500 17px "Spectral",serif;color:var(--ink);text-align:left;cursor:pointer}
+.nov-l button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:44px;padding:9px 0;background:none;border:0;border-top:1px solid var(--line2);font:500 17px "Archivo",serif;color:var(--ink);text-align:left;cursor:pointer}
 .nov-l button:active span{color:var(--verde3)}
 .nov-l small{font-size:13px;color:var(--ink2);flex:none}
 .nov-f{margin-top:10px;font-size:13px;font-style:italic;color:var(--ink2)}
-.nov-m{min-height:44px;margin-top:8px;padding:0;background:none;border:0;font:500 16px "Spectral",serif;color:var(--verde);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nov-m{min-height:44px;margin-top:8px;padding:0;background:none;border:0;font:500 16px "Archivo",serif;color:var(--verde);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* ===== de la misma mano que el showroom ===== */
+body{font-size:16px;line-height:1.6}
+#grain{opacity:.5}
+.leaf{--tope:.3}.leaf.l2,.leaf.l4,.leaf.l5,.leaf.l7{display:none}
+#leaves{opacity:.6}
+.topbar{background:rgba(231,222,207,.93);border:0;padding:10px 20px}
+.brand{display:block}
+.brand .mark{font:500 21px/1 "EB Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.brand .sub{display:none}
+.iconbtn{width:44px;height:44px;border:0;background:none;color:var(--ink)}
+.iconbtn svg{width:21px;height:21px}
+.eyebrow,.def-label,.kv dt,.tag,.ai-badge,.fc-face .cue,.stat .lb{font:italic 400 16px/1.35 "EB Garamond",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--laton)}
+.ai-badge{background:none;padding:0}
+.section-pad>.eyebrow:first-child{display:none}
+h1.page{font-weight:500;font-size:44px;line-height:1;margin:6px 0 0;padding-bottom:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='10'%3E%3Cpath d='M0 5c8.7-5.5 17.3-5.5 26 0s17.3 5.5 26 0' fill='none' stroke='%236F7238' stroke-width='1.4'/%3E%3C/svg%3E") left bottom/52px 10px repeat-x;background-size:52px 10px}
+h1.page+.lede{margin-top:18px}
+.lede{color:var(--ink2);font-size:16px}
+.section-pad:has(>.hero){padding-top:0}
+.hero{position:relative;margin:0 -20px;padding:0;height:min(112vw,520px);overflow:hidden;border-radius:0;background:#4A5B50}
+.escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-t{position:relative;padding:26px 24px 0;text-align:center;color:#F6F1E6}
+.hero h2{font-weight:500;font-size:clamp(38px,11vw,58px);line-height:.98;margin:0 auto;max-width:11ch;letter-spacing:-.015em;text-wrap:balance}
+.hero p{color:#F0E9DA;font-size:15px;line-height:1.45;margin:12px auto 0;max-width:30ch}
+.barquilla{animation:cruza 13s ease-in-out infinite}
+@keyframes cruza{0%,8%{transform:translateX(112px)}46%,54%{transform:translateX(288px)}92%,100%{transform:translateX(112px)}}
+.ola1{animation:ola 7s linear infinite}.ola2{animation:ola 10s linear infinite reverse}
+@keyframes ola{to{transform:translateX(40px)}}
+@media (prefers-reduced-motion:reduce){.barquilla{animation:none;transform:translateX(200px)}.ola1,.ola2{animation:none}}
+.hoy{text-align:center;padding:42px 0 38px}
+.hoy h3{font:400 clamp(64px,19vw,92px)/1.02 var(--script);margin:8px 0 2px;padding:.12em .1em .1em;color:var(--ink);overflow-wrap:normal}
+.hoy p{max-width:34ch;margin:0 auto 20px;color:var(--ink2);text-wrap:pretty}
+.entrar,.btn{min-height:46px;border-radius:0;box-shadow:none;border:1px solid var(--ink);background:none;color:var(--ink);font:500 17px/1.2 "EB Garamond",Georgia,serif;letter-spacing:.03em;text-transform:none;padding:10px 26px}
+.entrar:active,.btn:active{background:var(--ink);color:var(--card);transform:none}
+.btn{background:var(--verde);border-color:var(--verde);color:#F6F1E6}
+.btn.ghost{border:1px solid var(--ink)}
+.btn.dark{background:none;color:var(--ink);border-color:var(--ink)}
+.linea,.nov-l{border-bottom:1px solid var(--line)}
+.linea button,.nov-l button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;min-height:52px;padding:11px 0;border:0;border-top:1px solid var(--line);font:500 21px/1.2 "EB Garamond",Georgia,serif;color:var(--ink);text-align:left}
+.linea small,.nov-l small{font:italic 400 16px "EB Garamond",Georgia,serif;color:var(--laton);flex:none}
+.nov{margin:46px 0 0;padding:0;border:0}
+.nov h3{font-weight:500;font-size:36px;line-height:1.02;margin:4px 0 8px;color:var(--ink)}
+.nov-f,.nov-m{font:italic 400 16px "EB Garamond",Georgia,serif}
+.manos{font:400 58px/1 var(--script);margin:54px 0 4px;color:var(--ink)}
+.panel-row{padding:16px 0;gap:18px}
+.panel-row::before,.entry::before{display:none}
+.panel-row .ic{color:var(--verde);width:34px}.panel-row .ic svg{width:30px;height:30px}
+.panel-row .nm{font-weight:500;font-size:23px;line-height:1.15}
+.panel-row .ds{font-size:14.5px;color:var(--ink2);margin-top:3px}
+.entry{padding:15px 0}
+.entry .term{font-weight:500;font-size:22px!important}
+.entry .gloss{font-size:14.5px}
+.entry .arr{display:none}
+.list-flat{gap:0}
+.wrap{gap:4px 18px}
+.chip{border:0;border-radius:0;background:none;padding:10px 0;min-height:44px;font:italic 400 18px/1.3 "EB Garamond",Georgia,serif;color:var(--ink2)}
+.chip.on{background:none;color:var(--ink);font-weight:600;text-decoration:underline wavy #6F7238 1px;text-underline-offset:7px}
+.sheet .chip{color:var(--verde);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pill{background:none;padding:0;font:400 16px/1.35 "EB Garamond",Georgia,serif;color:var(--ink2)}
+.card,.plate-wrap,.fc-face,.stat{border:0;border-radius:22px;background:var(--card)}
+.look,.leg,.miniresult,.opt,.upzone{border-radius:14px;border-color:var(--line)}
+.field,.searchbar{border-radius:0;border:0;border-bottom:1px solid var(--ink);background:none;padding:12px 0;font-size:16px}
+.searchbar input{font-size:16px}
+.confuse{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0}
+.ex-q{border:0;padding:0;font:italic 400 19px/1.4 "EB Garamond",Georgia,serif;color:var(--ink)}
+.bilbao-note{background:#D9DCC8;border:0;border-radius:14px;padding:15px 17px;font-size:15.5px}
+.sheet{background:var(--card);border:0;border-radius:26px 26px 0 0}
+.sheet-hd{background:var(--card);border:0;padding:12px 22px 6px}
+.sheet-hd .x{width:44px;height:44px;border:0;background:none;font-size:18px;margin-right:-10px}
+.sheet-bd{padding:4px 22px 44px}
+.sheet-bd h2.display{font-size:42px!important;font-weight:500!important;line-height:1.02;margin:0 0 10px!important}
+.kv{display:block;font-size:16px}.kv dt{padding:12px 0 0}.kv dd{margin:0}
+.def-block{margin:22px 0}
+.tabbar{background:rgba(246,241,230,.97);border:0;box-shadow:0 -1px 0 var(--line)}
+.tab{min-height:50px;color:var(--ink2)}
+.tab .lb{font:400 15px/1.1 "EB Garamond",Georgia,serif;letter-spacing:0}
+.tab.active{color:var(--ink);transform:none}
+.tab.active .lb{font-weight:600;text-decoration:underline wavy #6F7238 1px;text-underline-offset:4px}
+.stat .num{font-weight:500;font-size:40px}
+.grade button,.memo-face,.opt .lt{border-radius:12px}
+.memo-front{background:var(--verde)}.memo-back{font-size:15px}
+.fc-face .big{font-weight:500;font-size:38px}
+.fc-face .em{display:none}
+.foot{font:italic 400 16px "EB Garamond",Georgia,serif;padding:44px 0 10px}
+.hero p{display:none}
+.hero-t{padding-top:30px}
+.panel-row{width:100%}
+.section-pad>.wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+.section-pad>.wrap::-webkit-scrollbar{display:none}
+.section-pad>.wrap .chip{flex:none;white-space:nowrap}
+#leaves{z-index:1}
+@media(min-width:720px){.hero{height:460px;border-radius:0 0 22px 22px}.sheet{border-radius:26px}}
 </style>
 </head>
 <body>
@@ -2249,25 +2340,30 @@ function Burst({color}){
     </svg>
   );
 }
-function BridgeAnim(){
+function Mirador(){
   return (
-    <svg viewBox="0 0 300 100" className="bridge-anim" aria-hidden="true" preserveAspectRatio="none">
-      <path className="ripple" d="M0 92 Q15 88 30 92 T60 92 T90 92 T120 92 T150 92 T180 92 T210 92 T240 92 T270 92 T300 92"
-            stroke="currentColor" strokeWidth="1" fill="none"/>
-      <path className="ripple r2" d="M0 97 Q15 94 30 97 T60 97 T90 97 T120 97 T150 97 T180 97 T210 97 T240 97 T270 97 T300 97"
-            stroke="currentColor" strokeWidth="1" fill="none"/>
-      <line x1="26" y1="10" x2="26" y2="86" stroke="currentColor" strokeWidth="2.2"/>
-      <line x1="274" y1="10" x2="274" y2="86" stroke="currentColor" strokeWidth="2.2"/>
-      <line x1="18" y1="10" x2="34" y2="10" stroke="currentColor" strokeWidth="2.2"/>
-      <line x1="266" y1="10" x2="282" y2="10" stroke="currentColor" strokeWidth="2.2"/>
-      <line x1="26" y1="13" x2="274" y2="13" stroke="currentColor" strokeWidth="1.3"/>
-      <line x1="26" y1="13" x2="26" y2="46" stroke="currentColor" strokeWidth="1"/>
-      <line x1="274" y1="13" x2="274" y2="46" stroke="currentColor" strokeWidth="1"/>
-      <line x1="26" y1="46" x2="274" y2="46" stroke="currentColor" strokeWidth="1"/>
-      <g className="gondola">
-        <line x1="0" y1="46" x2="-9" y2="60" stroke="currentColor" strokeWidth="1"/>
-        <line x1="0" y1="46" x2="9" y2="60" stroke="currentColor" strokeWidth="1"/>
-        <rect x="-15" y="60" width="30" height="10" rx="1.4" stroke="currentColor" strokeWidth="1.3" fill="none"/>
+    <svg className="escena" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><filter id="lana" x="-5%" y="-10%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".9 .035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <rect width="400" height="440" fill="#4A5B50"/>
+      <circle cx="292" cy="246" r="22" fill="#E3D3A8"/>
+      <g filter="url(#lana)">
+        <path d="M-10 268C40 232 78 250 118 226S196 204 236 236 330 262 410 224V450H-10Z" fill="#7C877F"/>
+        <path d="M-10 292C50 268 92 296 150 268S262 252 306 280 370 290 410 270V450H-10Z" fill="#A79877"/>
+        <path d="M-10 320C36 300 100 322 158 302S270 296 318 314 380 316 410 304V450H-10Z" fill="#6C5840"/>
+        <path d="M-10 346C60 330 120 350 196 336S330 336 410 344V450H-10Z" fill="#62652F"/>
+      </g>
+      <rect x="-5" y="378" width="410" height="70" fill="#2F4A42"/>
+      <g fill="none" stroke="#A9BDB0" strokeWidth="1.3" strokeLinecap="round">
+        <path className="ola1" d="M-40 396q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
+        <path className="ola2" d="M-40 414q20-7 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
+      </g>
+      <g fill="none" stroke="#F3EBD8" strokeLinecap="round" strokeLinejoin="round">
+        <path strokeWidth="2.4" d="M62 384L70 262M86 384L78 262M314 384L322 262M338 384L330 262"/>
+        <path strokeWidth="1" d="M63 366L84 346 65 326 82 306 68 286 79 268M85 366L64 346 83 326 66 306 80 286 69 268M315 366L336 346 317 326 334 306 320 286 331 268M337 366L316 346 335 326 318 306 332 286 321 268"/>
+        <path strokeWidth="2" d="M54 272H346M54 282H346"/>
+        <path strokeWidth=".9" d="M74 272l9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10 9 10 9-10"/>
+        <path strokeWidth="1" d="M74 262L4 340M326 262L396 340"/>
+        <g className="barquilla"><path strokeWidth=".9" d="M-14 282L-18 366M-5 282L-7 366M5 282L7 366M14 282L18 366"/><rect x="-25" y="364" width="50" height="11" rx="2" fill="#F3EBD8" stroke="none"/></g>
       </g>
     </svg>
   );
@@ -2345,7 +2441,7 @@ function SearchOverlay({onClose, openEntry, openSpecies, openBuilding, openZone,
         <div className="sheet-hd" style={{gap:"10px"}}>
           <span style={{color:"var(--verde)",display:"flex"}}><Icon name="search"/></span>
           <input ref={inRef} value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar en todo el cuaderno…"
-            style={{border:"none",background:"none",width:"100%",fontSize:"16.5px",color:"var(--ink)",outline:"none",fontFamily:"Fraunces,serif"}}/>
+            style={{border:"none",background:"none",width:"100%",fontSize:"16.5px",color:"var(--ink)",outline:"none",fontFamily:"EB Garamond,Georgia,serif"}}/>
           <button className="x" onClick={onClose} aria-label="Cerrar">✕</button>
         </div>
         <div className="sheet-bd" style={{paddingTop:"16px"}}>
@@ -2594,13 +2690,12 @@ function Home({go, openEntry, openSpecies, openBuilding, openMyth, openCulture, 
   const cult = pickDaily(CULTURE, 23);
   const eusk = pickDaily(EUSKERA, 29);
   const daily = [
-    {em:word.em, s:"Palabra del día", t:word.term, go:()=>openEntry(word)},
-    {em:arch.em, s:"Elemento arquitectónico", t:arch.term, go:()=>openEntry(arch)},
-    {em:sp.em, s:"Especie vasca", t:sp.common, go:()=>openSpecies(sp)},
-    {em:bld.em, s:"Edificio de Bilbao", t:bld.name, go:()=>openBuilding(bld)},
-    {em:myth.em, s:"Mitología vasca", t:myth.name, go:()=>openMyth(myth)},
-    {em:cult.em, s:"Cultura y costumbres", t:cult.name, go:()=>openCulture(cult)},
-    {em:"", s:"Palabra en euskera", t:eusk.eu, go:()=>openEuskera(eusk)},
+    {s:"Arquitectura", t:arch.term, go:()=>openEntry(arch)},
+    {s:"Naturaleza", t:sp.common, go:()=>openSpecies(sp)},
+    {s:"Edificio", t:bld.name, go:()=>openBuilding(bld)},
+    {s:"Mitología", t:myth.name, go:()=>openMyth(myth)},
+    {s:"Cultura", t:cult.name, go:()=>openCulture(cult)},
+    {s:"Euskera", t:eusk.eu, go:()=>openEuskera(eusk)},
   ];
   const sections = [
     {id:"arq", ic:"arq", nm:"Arquitectura", ds:"Elementos, materiales y estilos"},
@@ -2616,40 +2711,31 @@ function Home({go, openEntry, openSpecies, openBuilding, openMyth, openCulture, 
   return (
     <div className="section-pad">
       <div className="hero">
-        <div className="row" style={{justifyContent:"space-between",alignItems:"flex-start"}}>
-          <div className="row" style={{gap:"9px",alignItems:"center"}}>
-            <span className="lampdot"></span>
-            <div className="eyebrow">Cuaderno de exploración · Bilbao</div>
-          </div>
-          {streak && streak.count>0 && <div className="streak-badge">{streak.count} {streak.count===1?"día seguido":"días seguidos"}</div>}
+        <Mirador/>
+        <div className="hero-t">
+          <h2>Aprende a nombrar lo que ves</h2>
+          <p>De «esa cosa que sobresale del edificio» a «eso es una ménsula».</p>
         </div>
-        <h2>Aprende a nombrar lo que ves.</h2>
-        <p>De «esa cosa que sobresale del edificio» a «eso es una <b>ménsula</b>». Mira despacio, pon la palabra exacta.</p>
-        <BridgeAnim/>
       </div>
 
-      <div style={{margin:"26px 0 10px"}} className="eyebrow">Hoy puedes aprender…</div>
-      <div className="daily">
-        {daily.map((d,i)=>(
-          <button key={i} className="daily-item" onClick={d.go}>
-            <span className="dcode">N.{String(i+1).padStart(2,"0")}</span>
-            <div className="s">{d.s}</div>
-            <div className="t">{d.t}</div>
-          </button>
-        ))}
+      <div className="hoy">
+        <div className="eyebrow">La palabra de hoy{streak && streak.count>1 ? " · llevas "+streak.count+" días seguidos" : ""}</div>
+        <h3>{word.term}</h3>
+        <p>{word.short}</p>
+        <button className="entrar" onClick={()=>openEntry(word)}>Entrar</button>
       </div>
+
+      <div className="linea">{daily.map((d,i)=><button key={i} onClick={d.go}><span>{d.t}</span><small>{d.s}</small></button>)}</div>
 
       <Novedades abrir={{ENTRIES:openEntry,BUILDINGS:openBuilding,SPECIES:openSpecies,MYTHOLOGY:openMyth,CULTURE:openCulture,EUSKERA:openEuskera,TOPONYMS:openToponym}}/>
 
-      <div style={{margin:"32px 0 2px"}} className="eyebrow">Explorar el cuaderno</div>
+      <h3 className="manos">El cuaderno</h3>
       <div className="panel-list">
         {sections.map((sec,i)=>(
           <Reveal key={sec.id} delay={i*50}>
             <button className="panel-row" onClick={()=>go(sec.id)}>
-              <span className="code">{String(i+1).padStart(2,"0")}</span>
               <span className="ic"><Icon name={sec.ic}/></span>
               <span className="tx"><div className="nm">{sec.nm}</div><div className="ds">{sec.ds}</div></span>
-              <span className="arr2">→</span>
             </button>
           </Reveal>
         ))}
@@ -2837,7 +2923,7 @@ function MythDetail({m, onClose, openMyth}){
         <div className="def-label">Figuras relacionadas</div>
         <div className="wrap">
           {m.rel.map(r=>{ const o=MYTH_BY_ID[r]; if(!o) return null;
-            return <button key={r} className="chip" onClick={()=>openMyth(o)}>{o.em} {o.name}</button>; })}
+            return <button key={r} className="chip" onClick={()=>openMyth(o)}>{o.name}</button>; })}
         </div>
       </div>}
     </Sheet>
@@ -3094,7 +3180,7 @@ function BuildingDetail({b, onClose, openEntry}){
         <div className="def-label">Palabras para este edificio</div>
         <div className="wrap">
           {b.terms.map(t=>{ const e=ENTRY_BY_ID[t]; if(!e) return null;
-            return <button key={t} className="chip" onClick={()=>openEntry(e)}>{e.em} {e.term}</button>; })}
+            return <button key={t} className="chip" onClick={()=>openEntry(e)}>{e.term}</button>; })}
         </div>
       </div>}
     </Sheet>
@@ -3113,7 +3199,7 @@ function ZoneDetail({z, onClose, openEntry, openBuilding}){
         <div className="def-label">Palabras que buscar aquí</div>
         <div className="wrap">
           {z.terms.map(t=>{ const e=ENTRY_BY_ID[t]; if(!e) return null;
-            return <button key={t} className="chip" onClick={()=>openEntry(e)}>{e.em} {e.term}</button>; })}
+            return <button key={t} className="chip" onClick={()=>openEntry(e)}>{e.term}</button>; })}
         </div>
       </div>
       {z.buildings && z.buildings.length>0 && <div className="def-block">
