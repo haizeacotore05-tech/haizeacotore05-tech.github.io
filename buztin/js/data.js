@@ -10,6 +10,20 @@ export const BODY = {
   negro: { n: 'Gres negro', shrink: .12, dry: [.20, .18, .165], wet: [.085, .074, .068], fired: [.05, .044, .04], temp: 'Bizcocho a 980 °C, esmalte a 1220 °C', d: 'Precioso sin esmaltar por fuera. Mancha: ten paños aparte.' }
 };
 export const FIRM = { aireb: .95, airet: .95, aireg: .95, roja: 1, blanco: 1, tostado: 1.35, porcelana: .72, negro: 1.05 };
+/** Piel de cada barro: poros, arena, motas claras, motas oscuras */
+export const GRAIN = { aireb: [.35, .25, 0, 0], airet: [.7, .95, .34, .16], aireg: [.55, .7, .30, .5], roja: [.6, .8, .2, .1], blanco: [.4, .4, 0, .1], tostado: [1, 1.3, .6, .35], porcelana: [.1, .05, 0, 0], negro: [.5, .7, .15, 0] };
+/** Texturas: nombre, con qué se hace en casa, cómo y fuerza del relieve */
+export const TEX = {
+  no: { n: 'Lisa' },
+  tela: { i: 1, n: 'Tela', f: .19, con: 'un trozo de lino, arpillera o un trapo de cocina con trama', x: 'Envuélvela con la tela y aprieta con la palma, sin frotar. Retírala despacio tirando hacia un lado.' },
+  cuerda: { i: 2, n: 'Cuerda', f: .30, con: 'cuerda de cocina o de yute', x: 'Dale vueltas alrededor, una junto a otra, aprieta un poco y desenróllala.' },
+  rayas: { i: 3, n: 'Tenedor', f: .26, con: 'un tenedor', x: 'Apoya las púas abajo y sube recto hasta el borde. Limpia el tenedor en cada pasada.' },
+  golpes: { i: 4, n: 'Cuchara', f: .36, con: 'el dorso de una cuchara', x: 'Da golpecitos suaves, uno al lado de otro. Sujeta la pared por dentro con la otra mano.' },
+  hojas: { i: 5, n: 'Hojas', f: .24, con: 'hojas frescas con los nervios marcados', x: 'Ponlas con los nervios hacia el barro, aprieta con el dedo desde el centro y levántalas por el rabito.' },
+  puntos: { i: 6, n: 'Puntos', f: .28, con: 'la punta redonda de un palillo o de un pincel', x: 'Hunde la punta un par de milímetros, por filas y al tresbolillo.' },
+  encaje: { i: 7, n: 'Ganchillo', f: .22, con: 'un tapete de ganchillo o una puntilla', x: 'Apóyalo sobre el barro, pásale una botella por encima sin apretar mucho y retíralo.' }
+};
+export const TEXW = { toda: 'Entera', abajo: 'Abajo', franja: 'Una franja', arriba: 'Arriba' };
 /** c: color lineal · g: brillo propio (0 espejo, 1 mate) · o: opaco */
 export const GLAZE = {
   ninguno: { n: 'Sin esmalte' }, transparente: { n: 'Transparente', c: [.97, .94, .86], g: .08 }, miel: { n: 'Miel', c: [.86, .52, .17], g: .09 }, ambar: { n: 'Ámbar', c: [.80, .30, .06], g: .08 }, celadon: { n: 'Celadón', c: [.50, .80, .72], g: .1 }, botella: { n: 'Verde botella', c: [.16, .48, .22], g: .08 }, cobalto: { n: 'Cobalto', c: [.13, .22, .58], g: .09 }, amatista: { n: 'Amatista', c: [.48, .22, .55], g: .09 }, cereza: { n: 'Cereza', c: [.62, .06, .07], g: .08 },

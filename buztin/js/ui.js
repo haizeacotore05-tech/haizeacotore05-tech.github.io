@@ -1,6 +1,6 @@
 // Interfaz: paneles, controles y textos.
 import { A, R, bind, start, addShape, undo, setTec, setTool, tools, setStage, report, keep, open, photo, goStep, checks, setSpeed, setRef, act, frame, frameUse, view, paint, loop, changed, nudge, advance, scene, debug, enterUse, leave, resize, sheet, toFired, shrinkNow, air, stage, adapt, repair, dryHours, hands, current } from './app.js';
-import { BODY, GLAZE, FINISH, VARNISH, PAINTS, lin, AIR, STAGE, STAGES, TECH, ICON, COLORS } from './data.js';
+import { BODY, TEX, TEXW, GLAZE, FINISH, VARNISH, PAINTS, lin, AIR, STAGE, STAGES, TECH, ICON, COLORS } from './data.js';
 import { USES, JEWEL } from './use.js';
 import { PROJECTS, REFS } from './projects.js';
 import { RHO } from './clay.js';
@@ -57,9 +57,20 @@ $('#tabs').innerHTML = Object.entries(TABS).map(([k, n]) => `<button data-k="${k
 $('#tabs').onclick = e => { const k = e.target.closest('button')?.dataset.k; if (!k) return; if (!wide() && tab === k && $('#side').classList.contains('on')) return closeSheets(); if (k === 'modelar' && A.use) leave(); show(k); };
 function show(k) { $('#toast').className = ''; tab = k; $('#side').classList.add('on'); panel(true); }
 function closeSheets() { if (!wide()) { $('#side').classList.remove('on'); navs(); } }
-const navs = () => [...$('#tabs').children].forEach(t => press(t, t.dataset.k === tab && (wide() || $('#side').classList.contains('on'))));
+/** En el móvil, al decorar se aparta todo para que la pieza se vea encima del panel. */
+function decoView() { const on = !wide() && tab === 'decorar' && !A.use && $('#side').classList.contains('on'); if (document.body.classList.toggle('deco', on) !== decoOn) { decoOn = on; shift(); frame(); } }
+let decoOn = false; const navs = () => { marks(); decoView(); }, marks = () => [...$('#tabs').children].forEach(t => press(t, t.dataset.k === tab && (wide() || $('#side').classList.contains('on'))));
 const repHTML = () => report().map(([k, t]) => `<li class="${k}">${t}</li>`).join(''), segs = (at, L, cur) => `<div class="seg">${Object.entries(L).map(([k, n]) => `<button data-${at}="${k}" aria-pressed="${k === cur}">${Array.isArray(n) ? n[0] : n.n || n}</button>`).join('')}</div>`, fold = (k, t, h) => `<details data-d="${k}" ${openSet.has(k) ? 'open' : ''}><summary>${t}</summary><div>${h}</div></details>`;
 const swg = (at, cur, no) => `<div class="sw">${no ? `<button data-${at}="no" aria-pressed="${cur === 'no'}"><i class="nil"></i>Un solo color</button>` : ''}${Object.entries(COLORS).filter(([k]) => !no || k !== 'ninguno').map(([k, n]) => `<button data-${at}="${k}" aria-pressed="${k === cur}"><i style="background:${rgb(GLAZE[k].c || BODY[A.body].fired)}"></i>${n}</button>`).join('')}</div>`;
+
+/* Secado de la pieza de verdad: fecha guardada en este dispositivo */
+const drying = () => { try { const o = JSON.parse(recall('buztin-secado')); return o?.t && o?.h ? o : null; } catch { return null; } };
+const day = t => new Date(t).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) + ', hacia las ' + new Date(t).getHours() + ':00';
+function dryBox() {
+  const d = drying(); if (!d) return '<button class="btn pri wide" data-x="secar" style="margin-bottom:10px">He puesto una a secar hoy</button>';
+  const past = (Date.now() - d.t) / 36e5, left = d.h - past, k = Math.min(100, Math.max(2, past / d.h * 100));
+  return `<div class="note" style="margin-top:0!important"><b>${left > 0 ? 'Secándose de verdad' : 'Ya debería estar seca'}</b><div style="height:6px;border-radius:3px;background:var(--por);margin:8px 0;overflow:hidden"><i style="display:block;height:100%;width:${k}%;background:var(--cob)"></i></div>${left > 0 ? `Lista el ${day(d.t + d.h * 36e5)}. ${past < 24 ? 'Hoy, tapada con plástico suelto.' : 'Ya puedes destaparla y darle la vuelta.'}` : 'Tócala con el dorso de la mano: si la notas fría, aún tiene agua. Si no, ya puedes lijarla y pintarla.'}<button class="btn wide" data-x="nosecar" style="margin-top:10px">${left > 0 ? 'Quitar el aviso' : 'Hecho'}</button></div>`;
+}
 
 const VIEW = {
   modelar() {
@@ -72,7 +83,7 @@ const VIEW = {
     return `${tabs}<h2>${p.n}</h2><div class="prog">${p.pasos.map((q, i) => `<button data-s="${i}" aria-label="Paso ${i + 1}: ${q.t}" class="${i < A.step ? 'on' : i === A.step ? 'now' : ''}"><i></i></button>`).join('')}</div><h3 style="margin-top:4px">${A.step + 1}. ${s.t}</h3><p>${s.x}</p>${s.chk ? `<ul class="chk" id="chk">${chkHTML()}</ul>` : ''}<div class="row">${A.step ? '<button class="btn" data-x="ant">Anterior</button>' : ''}${A.step < n - 1 ? '<button class="btn pri" data-x="sig" style="flex:1">Siguiente</button>' : `<button class="btn pri" data-x="fin" style="flex:1">${p.corto ? 'Elegir proyecto' : 'Pintarla'}</button>`}</div>${p.nota ? `<p class="note">${p.nota}</p>` : ''}<div class="row" style="margin-top:10px"><button class="btn" data-x="lista" style="flex:1">Dejar el proyecto</button>${s.g ? `<button class="btn" data-x="guia" style="flex:1">${A.ghostOn ? 'Ocultar' : 'Ver'} silueta</button>` : ''}</div>`;
   },
   decorar() {
-    return `<h2>Decorar</h2><div class="row"><button class="btn pri" data-x="ver" style="flex:1">${A.preview ? 'Ver el barro' : 'Ver pintada'}</button><button class="btn" data-x="pintar">Pintar a mano</button></div><h3>Color</h3>${swg('g', A.glaze)}<label class="cust">Otro color<input type="color" id="custom" value="${A.custom}"></label><h3>Barniz</h3>${segs('var', { no: 'Sin barniz', mate: 'Mate', brillo: 'Brillante' }, A.varnish)}${fold('dos', 'Dos colores', `${A.dip === 'no' ? '' : `<label class="sl">Altura<input type="range" id="dipH" min=".1" max=".95" step=".05" value="${A.dipH}"><output>${nf(A.dipH * 100, 0)} %</output></label>`}${swg('dip', A.dip, 1)}`)}`;
+    return `<h2>Decorar</h2><div class="row"><button class="btn pri" data-x="ver" style="flex:1">${A.preview ? 'Ver el barro' : 'Ver pintada'}</button><button class="btn" data-x="pintar">Pintar a mano</button></div><h3>Textura</h3><div class="seg txt">${Object.entries(TEX).map(([k, t]) => `<button data-tex="${k}" aria-pressed="${k === A.tex}">${t.n}</button>`).join('')}</div>${TEX[A.tex]?.i ? `<div style="margin-top:10px">${segs('texw', TEXW, A.texW)}</div><label class="kiln" style="margin-top:8px"><input type="checkbox" id="texP" ${A.texP ? 'checked' : ''}>Oscurecer los huecos</label><p class="q">En casa se hace con ${TEX[A.tex].con}.</p>` : ''}<h3>Color</h3>${swg('g', A.glaze)}<label class="cust">Otro color<input type="color" id="custom" value="${A.custom}"></label><h3>Barniz</h3>${segs('var', { no: 'Sin barniz', mate: 'Mate', brillo: 'Brillante' }, A.varnish)}${fold('dos', 'Dos colores', `${A.dip === 'no' ? '' : `<label class="sl">Altura<input type="range" id="dipH" min=".1" max=".95" step=".05" value="${A.dipH}"><output>${nf(A.dipH * 100, 0)} %</output></label>`}${swg('dip', A.dip, 1)}`)}`;
   },
   casa() {
     const D = { joyas: 'Anillos, collar y perlas', lapices: 'Con lápices y pinceles', cafe: 'Con un plato y un objeto absurdos. Solo para verla: no vale para beber', flores: 'Secas, o frescas en un vasito dentro', vela: 'Para ver si cabe. Mejor que sea LED' };
@@ -82,7 +93,7 @@ const VIEW = {
     const m = A.m, w = 1 / (1 - shrinkNow()), k = toFired(), g = m.V * w ** 3 * RHO, H = hands(), dry = STAGES.indexOf(A.stage) >= 2, cm = v => nf(v * w) + ' cm', L = H ? H.coils.map(q => q.len * w) : [], lo = Math.round(Math.min(...L)), hi = Math.round(Math.max(...L));
     return `<h2>Hacerla de verdad</h2><dl class="data"><dt>Barro</dt><dd>${Math.ceil(g * 1.15 / 10) * 10} g</dd><dt>Al hacerla</dt><dd>${cm(m.h)} de alto, ${cm(m.dia)} de ancho</dd><dt>Ya seca</dt><dd>${nf(m.h * k)} × ${nf(m.dia * k)} cm</dd></dl><ul class="rep" id="rep">${repHTML()}</ul>
 ${H ? `<h3>Sin torno, con tiras de barro</h3><ol><li>Corta un círculo de <b>${cm(H.base)}</b> para la base.</li><li>Haz <b>${H.coils.length} tiras</b> de ${nf(H.d)} cm de gruesas y ${lo === hi ? lo : `entre ${lo} y ${hi}`} cm de largas.</li><li>Ponlas una encima de otra y une las juntas con barro aguado.</li></ol>` : ''}
-<h3>Secar</h3><p>Déjala unas <b>${dryHours()} horas</b>, tapada con un plástico suelto el primer día. Lejos del sol y del radiador.</p>${dry ? `<p class="note">${A.cracks > .02 ? 'Le han salido grietas donde la pared es muy fina, muy gruesa o cambia de golpe.' : 'Ha secado bien, sin grietas.'}</p>${A.cracks > .02 ? '<button class="btn wide" data-x="reparar" style="margin-bottom:8px">Reparar las grietas</button>' : ''}<button class="btn wide" data-e="humeda">Volver a húmeda</button>` : '<button class="btn wide" data-e="seca">Ver cómo se secaría</button>'}
+${TEX[A.tex]?.i ? `<h3>Textura</h3><p>Con <b>${TEX[A.tex].con}</b>, cuando el barro esté firme pero aún húmedo. ${TEX[A.tex].x}${A.texP ? ' Ya seca, pásale pintura marrón muy aguada y limpia enseguida: se queda en los huecos.' : ''}</p>` : ''}<h3>Secar</h3>${dryBox()}<p>Déjala unas <b>${dryHours()} horas</b>, tapada con un plástico suelto el primer día. Lejos del sol y del radiador.</p>${dry ? `<p class="note">${A.cracks > .02 ? 'Le han salido grietas donde la pared es muy fina, muy gruesa o cambia de golpe.' : 'Ha secado bien, sin grietas.'}</p>${A.cracks > .02 ? '<button class="btn wide" data-x="reparar" style="margin-bottom:8px">Reparar las grietas</button>' : ''}<button class="btn wide" data-e="humeda">Volver a húmeda</button>` : '<button class="btn wide" data-e="seca">Ver cómo se secaría</button>'}
 ${fold('tam', 'Cambiar el tamaño', `<div class="f"><label for="fh">Alto ya seca, en cm</label><input id="fh" inputmode="decimal" value="${nf(m.h * k)}" autocomplete="off"></div><button class="btn wide" data-x="escala">Cambiar</button>`)}
 ${dl ? `<button class="btn pri wide" data-x="pdf" style="margin-top:14px">Descargar en PDF</button>` : ''}`;
   },
@@ -99,7 +110,7 @@ $('#body').addEventListener('input', e => {
   if (id === 'custom') { A.custom = v; GLAZE.propio.c = lin(v); A.glaze = 'propio'; A.preview = !A.use; paint(); } if (id === 'dipH') { A.dipH = +v; e.target.nextElementSibling.textContent = nf(v * 100, 0) + ' %'; A.preview = !A.use; paint(); }
 });
 $('#body').addEventListener('change', e => {
-  const id = e.target.id; if (id === 'custom' || id === 'dipH') seeIt();
+  const id = e.target.id; if (id === 'custom' || id === 'dipH') seeIt(); if (id === 'texP') { A.texP = e.target.checked; seeIt(); }
   if (id === 'traer') { const f = e.target.files[0]; if (!f) return; f.text().then(async t => { const L = store.fromFile(t); if (!L.length) throw 0; let n = 0; for (const q of L) if (await store.put(q) !== null) n++; await panel(); toast(n ? `${n === 1 ? 'Ha llegado 1 pieza' : `Han llegado ${n} piezas`}.` : 'Este navegador no permite guardar aquí.'); }).catch(() => toast('Ese archivo no tiene piezas de Buztin.')); }
 });
 try { for (const [k, v] of Object.entries(JSON.parse(recall('buztin-merma') || '{}'))) if (BODY[k]) BODY[k].shrink = v; } catch {}
@@ -108,13 +119,14 @@ $('#body').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.p) { const go = () => { sub = 'proyectos'; goStep(d.p, 0, true); panel(true); closeSheets(); frame(); }; A.undo.length ? ask('¿Empezar este proyecto?', 'Se pone barro nuevo en la mesa. La pieza actual se recupera con Deshacer.', 'Empezar', go) : go(); }
   else if (d.sub) { sub = d.sub; panel(true); } else if (d.s) goStep(A.proj, +d.s); else if (d.f) { neu.s = d.f; panel(); } else if (d.b) { A.body = d.b; changed(); panel(); }
-  else if (d.g) { A.glaze = d.g; seeIt(); } else if (d.dip) { A.dip = d.dip; seeIt(); } else if (d.cover) { A.cover = d.cover; if (!VARNISH[A.varnish]) A.varnish = 'satin'; seeIt(); } else if (d.fin) { A.finish = d.fin; seeIt(); } else if (d.var) { A.varnish = d.var; seeIt(); } else if (d.spk) { A.speck = d.spk === 'si'; seeIt(); }
+  else if (d.tex) { A.tex = d.tex; changed(); panel(); } else if (d.texw) { A.texW = d.texw; changed(); panel(); } else if (d.g) { A.glaze = d.g; seeIt(); } else if (d.dip) { A.dip = d.dip; seeIt(); } else if (d.cover) { A.cover = d.cover; if (!VARNISH[A.varnish]) A.varnish = 'satin'; seeIt(); } else if (d.fin) { A.finish = d.fin; seeIt(); } else if (d.var) { A.varnish = d.var; seeIt(); } else if (d.spk) { A.speck = d.spk === 'si'; seeIt(); }
   else if (d.dry) { A.slow = d.dry === 'si'; panel(); } else if (d.e) { if (setStage(d.e) && d.e === 'seca') closeSheets(), toast(A.cracks > .02 ? 'Han salido grietas. En «Hacerla» puedes repararlas.' : 'Ha secado bien, sin grietas.'); panel(); } else if (d.r) { leave(); setRef(d.r); panel(); if (d.r !== 'no') closeSheets(); } else if (d.u) { enterUse(d.u); closeSheets(); }
   else if (d.open || d.w) { const o = await store.get(d.open || d.w); if (!o) return; open(o); if (d.w) show('casa'); else closeSheets(); } else if (d.del) ask('¿Borrar esta pieza?', 'Desaparece de Mis piezas y no se puede recuperar.', 'Borrar', async () => { await store.del(d.del); panel(); });
   else ({
     lista: () => { goStep(null, 0); panel(true); }, ant: () => { goStep(A.proj, A.step - 1); $('#body').scrollTop = 0; }, sig: () => { goStep(A.proj, A.step + 1); $('#body').scrollTop = 0; closeSheets(); }, fin: () => { if (PROJECTS.find(q => q.id === A.proj)?.corto) { goStep(null, 0); panel(true); } else show('decorar'); }, guia: () => { A.ghostOn = !A.ghostOn; paint(); panel(); },
     nuevo: () => { const go = () => { goStep(null, 0); start(shapeOf()); closeSheets(); }; A.undo.length ? ask('¿Empezar de cero?', 'La pieza actual se recupera con Deshacer.', 'Barro nuevo', go) : go(); }, mas: () => { addShape(shapeOf()); closeSheets(); },
-    mojar: () => wet(.15), orear: () => wet(-.15), grav: () => { A.gravity = !A.gravity; panel(); }, cotas: () => { A.dims = !A.dims; paint(); panel(); }, reparar: () => { repair(); panel(); toast('Grietas rellenas y alisadas.'); },
+    mojar: () => wet(.15), orear: () => wet(-.15), grav: () => { A.gravity = !A.gravity; panel(); }, cotas: () => { A.dims = !A.dims; paint(); panel(); }, secar: () => { remember('buztin-secado', JSON.stringify({ t: Date.now(), h: dryHours() })); panel(); toast('Apuntado. Aquí verás cuándo está lista.'); }, nosecar: () => { remember('buztin-secado', ''); panel(); },
+    reparar: () => { repair(); panel(); toast('Grietas rellenas y alisadas.'); },
     ver: () => { leave(); A.preview = !A.preview; paint(); panel(); if (A.preview) closeSheets(); }, pintar: () => { leave(); if (A.wheel || !TECH[A.tec].t.includes('pincel')) setTec('libre'); setTool('pincel'); A.preview = true; closeSheets(); },
     escala: () => { const v = num('#fh'); if (v && resize(v / (A.m.h * toFired()))) { toast('Tamaño cambiado.'); panel(); } }, pdf: () => ask('Ficha de taller', 'Escribe un título para la ficha.', 'Descargar', async n => save('ficha-buztin.pdf', sheet(n)), A.proj ? PROJECTS.find(q => q.id === A.proj).n : 'Mi pieza'),
     sacar: async () => { const L = (await store.all() || []).filter(o => o.pic); if (A.undo.length) L.push(current()); if (!L.length) return toast('Todavía no hay piezas que guardar.'); save('mis-piezas-buztin.json', store.toFile(L)); },
@@ -128,6 +140,7 @@ $('#stepbar').onclick = () => { sub = 'proyectos'; show('modelar'); };
 /** Coloca la pieza en el hueco libre entre paneles. */
 function shift() {
   const w = innerWidth, h = innerHeight, o = $(A.use ? '#usebar' : '#opts').offsetHeight, s = wide() ? $('#side').offsetWidth : 0, foot = wide() ? (A.use ? 10 : 98) : (A.use ? 66 : 112); $('#tools').style.maxHeight = `${Math.max(120, h - (wide() ? 68 + foot : 122 + foot + o + 8))}px`;
+  if (document.body.classList.contains('deco')) { const top = 122, bot = 58 + $('#side').offsetHeight; R.shift = [0, (top - bot) / 2]; R.free = [w - 30, h - top - bot - 12]; return paint(); }
   if (wide()) { R.shift = [((A.use ? 0 : 92) - s - 10) / 2, (68 - foot - o) / 2]; R.free = [w - 102 - s, h - 76 - foot - o]; } else { R.shift = [A.use ? 0 : 33, (122 - foot - o) / 2]; R.free = [w - (A.use ? 20 : 86), h - 150 - foot - o]; } paint();
 }
 /* Vista fija, centrar y escenas */

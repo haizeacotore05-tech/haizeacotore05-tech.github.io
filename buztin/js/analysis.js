@@ -66,13 +66,14 @@ export function measure(clay, wheel) {
     if (out.hollow) for (let k = 1; k <= 8; k++) { const [a, c] = wheel.wall(f + (wheel.height - f) * (.12 + .74 * k / 8)); if (a) q.push(c - a); }
     out.wall = q.length ? q.reduce((a, c) => a + c) / q.length : 0; out.wmin = q.length ? Math.min(...q) : 0; out.wmax = q.length ? Math.max(...q) : 0; return out;
   }
-  // Muestras repartidas por la pared
-  const q = [], step = Math.max(1, Math.floor(clay.nv / 700)), cand = [];
-  for (let i = 0; i < clay.nv; i += step) { const j = i * 3, y = clay.pos[j + 1]; if (Math.abs(clay.nor[j + 1]) < .6 && y > H * .22 && y < H * .92) cand.push(j); }
-  for (let k = 0; k < 26 && cand.length; k++) { const j = cand[Math.floor((k + .5) / 26 * cand.length)], t = clay.thickness([clay.pos[j], clay.pos[j + 1], clay.pos[j + 2]], [clay.nor[j], clay.nor[j + 1], clay.nor[j + 2]]); if (t) q.push(t); }
-  q.sort((a, c) => a - c);
   const cx = (b.min[0] + b.max[0]) / 2, cz = (b.min[2] + b.max[2]) / 2;
   let base = 0; for (const [x, z] of [[0, 0], [.6, .3], [-.5, .6]]) { const h = clay.ray([cx + x, H + 5, cz + z], [0, -1, 0]); if (h) { const t = clay.thickness(h.p, [0, 1, 0]); if (t && (!base || t < base)) base = t; } }
+  // Muestras repartidas por la pared, por encima del fondo: más abajo el rayo cruzaría la pieza de lado a lado
+  const low = base && base < H * .85 ? base + .12 : 0;
+  const q = [], step = Math.max(1, Math.floor(clay.nv / 700)), cand = [];
+  for (let i = 0; i < clay.nv; i += step) { const j = i * 3, y = clay.pos[j + 1]; if (Math.abs(clay.nor[j + 1]) < .6 && y > Math.max(H * .22, low) && y < H * .92) cand.push(j); }
+  for (let k = 0; k < 26 && cand.length; k++) { const j = cand[Math.floor((k + .5) / 26 * cand.length)], t = clay.thickness([clay.pos[j], clay.pos[j + 1], clay.pos[j + 2]], [clay.nor[j], clay.nor[j + 1], clay.nor[j + 2]]); if (t) q.push(t); }
+  q.sort((a, c) => a - c);
   out.base = base; if (!base) out.cap = 0; const flat = H < out.dia * .16;
   out.hollow = !base || (out.cap > 6 && base < H * .85);
   if (q.length && (out.hollow || flat)) { out.wmin = q[Math.floor(q.length * .06)]; out.wmax = q[Math.floor(q.length * .9)]; out.wall = q[q.length >> 1]; }

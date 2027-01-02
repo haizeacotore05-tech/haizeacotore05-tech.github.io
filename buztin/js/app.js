@@ -6,7 +6,7 @@ import { Wheel } from './wheel.js';
 import { measure, stability, slump, inspect, crackRisk, byHand } from './analysis.js';
 import { Renderer } from './render.js';
 import { lathe, curve } from './props.js';
-import { BODY, FIRM, GLAZE, FINISH, VARNISH, lin, AIR, STAGE, STAGES, TOOLS, WTOOLS, TECH } from './data.js';
+import { BODY, FIRM, GRAIN, TEX, TEXW, GLAZE, FINISH, VARNISH, lin, AIR, STAGE, STAGES, TOOLS, WTOOLS, TECH } from './data.js';
 import { buildUse } from './use.js';
 import { COMBOS } from './absurdo.js';
 import { section, pdf } from './ficha.js';
@@ -17,7 +17,7 @@ const cv = document.getElementById('gl'), ov = document.getElementById('over'), 
 const low = matchMedia('(pointer:coarse)').matches;
 export const A = {
   clay: new Clay(), wheel: null, tec: 'libre', tool: 'pulgar', opt: { aguja: 'cortar', alambre: 'quitar', churro: 'anillo', pieza: 'mover' },
-  R: 1.8, power: .55, base: .8, guide: .8, coil: .6, tilt: 0, speed: .75, moist: .85, gravity: true, stage: 'humeda', kiln: false, slow: true, cracks: 0, body: 'aireb', glaze: 'ninguno', custom: '#4d8fae', finish: 'propio', cover: 'esmalte', varnish: 'satin', dip: 'no', dipH: .7, speck: false, paint: '#344f8f', preview: false, lock: false, use: null, useSeed: 1, gag: Math.floor(Math.random() * COMBOS), metal: 'mezcla', stamps: [], rings: 0,
+  R: 1.8, power: .55, base: .8, guide: .8, coil: .6, tilt: 0, speed: .75, moist: .85, gravity: true, stage: 'humeda', kiln: false, slow: true, cracks: 0, body: 'aireb', glaze: 'ninguno', custom: '#4d8fae', finish: 'propio', cover: 'esmalte', varnish: 'satin', dip: 'no', dipH: .7, speck: false, tex: 'no', texW: 'toda', texP: false, paint: '#344f8f', preview: false, lock: false, use: null, useSeed: 1, gag: Math.floor(Math.random() * COMBOS), metal: 'mezcla', stamps: [], rings: 0,
   cut: false, dims: true, ghostOn: true, proj: null, step: 0, ref: 'no', real: {}, m: null, st: { risk: 0, tip: 0, y: 0 }, pz: 1, undo: [], redo: [], sel: -1, name: ''
 };
 export const R = new Renderer(cv, low);
@@ -57,9 +57,9 @@ export function view(k) { const c = R.cam; if (k === 'arriba') c.el = 1.45; else
 export const air = () => !!BODY[A.body].air, stage = (s = A.stage) => air() ? AIR[s] || AIR.seca : STAGE[s];
 /** Sin horno, una pieza guardada con barro de horno pasa a su equivalente al aire. */
 export function adapt() { if (!A.kiln && !air()) { A.body = { roja: 'airet', tostado: 'airet', negro: 'aireg' }[A.body] || 'aireb'; if (A.glaze === 'transparente') A.glaze = 'ninguno'; if (A.stage === 'bizcocho') A.stage = 'seca'; } }
-const DECO = ['glaze', 'custom', 'finish', 'cover', 'varnish', 'dip', 'dipH', 'speck'], snap = () => ({ clay: A.wheel ? null : A.clay.snapshot(), wheel: A.wheel?.copy(), stage: A.stage, stamps: A.stamps.map(s => s.slice()), rings: A.rings, moist: A.moist, body: A.body, ...Object.fromEntries(DECO.map(k => [k, A[k]])), cracks: A.cracks, tec: A.tec });
+const DECO = ['glaze', 'custom', 'finish', 'cover', 'varnish', 'dip', 'dipH', 'speck', 'tex', 'texW', 'texP'], snap = () => ({ clay: A.wheel ? null : A.clay.snapshot(), wheel: A.wheel?.copy(), stage: A.stage, stamps: A.stamps.map(s => s.slice()), rings: A.rings, moist: A.moist, body: A.body, ...Object.fromEntries(DECO.map(k => [k, A[k]])), cracks: A.cracks, tec: A.tec });
 function restore(s) {
-  A.stage = s.stage; A.stamps = s.stamps.map(x => x.slice()); A.rings = s.rings; A.moist = s.moist; A.body = s.body; for (const k of DECO) if (s[k] !== undefined) A[k] = s[k]; GLAZE.propio.c = lin(A.custom); A.cracks = s.cracks || 0; adapt(); A.sel = -1;
+  A.stage = s.stage; A.stamps = s.stamps.map(x => x.slice()); A.rings = s.rings; A.moist = s.moist; A.body = s.body; for (const k of DECO) if (s[k] !== undefined) A[k] = s[k]; if (!TEX[s.tex]) { A.tex = 'no'; A.texW = 'toda'; A.texP = false; } GLAZE.propio.c = lin(A.custom); A.cracks = s.cracks || 0; adapt(); A.sel = -1;
   if (s.wheel) { A.wheel = new Wheel(400, RHO); A.wheel.load(s.wheel); A.wheel.speed = A.speed; A.clay = fresh(); A.wheel.build(A.clay); if (A.tec !== 'torno') setTec('torno', true); }
   else { A.wheel = null; A.clay = fresh().set(s.clay.pos.slice(), s.clay.idx, s.clay.mat.slice()); if (A.tec === 'torno') setTec('libre', true); }
 }
@@ -91,7 +91,7 @@ export function setStage(s) {
 export function repair() { pushUndo(); for (let i = 0; i < A.clay.nv; i++) A.clay.mat[i * 6] = 0; A.cracks = 0; A.clay.moves++; changed(); }
 export const report = () => inspect(A.m, A.st, air());
 /** Horas de secado: unas 24 por centímetro de grosor. */
-export const dryHours = () => Math.max(24, Math.round(24 * (A.m.wall ? A.m.wmax : Math.min(A.m.h, A.m.dia) / 2) * (A.slow ? 1.5 : 1) / 12) * 12);
+export const dryHours = () => Math.max(24, Math.round(40 * (A.m.wall ? Math.max(A.m.wmax, A.m.hollow ? A.m.base || 0 : 0) : Math.min(A.m.h, A.m.dia) / 2) * (A.slow ? 1.5 : 1) / 12) * 12);
 export function hands() { const p = A.clay.pos; let x = 0, z = 0, n = 0; for (let j = 0; j < p.length; j += 3) if (p[j + 1] < A.m.h * .12) { x += p[j]; z += p[j + 2]; n++; } return n ? byHand(A.clay, A.m, [x / n, 0, z / n]) : null; }
 
 /* ---------- Medidas ---------- */
@@ -141,6 +141,7 @@ export function sheet(title) {
   const al = air(), low = t => t.toLowerCase(), bz = VARNISH[A.varnish]; const deco = al ? [A.glaze === 'ninguno' ? 'Sin pintar.' : `Acrílico: ${low(GLAZE[A.glaze].n)}${A.dip !== 'no' ? ', con ' + low(GLAZE[A.dip].n) + ' en la parte alta' : ''}.`, bz ? `Barniz acrílico ${low(bz[0])}, dos o tres capas finas.` : 'Sin barniz.', 'Solo decorativa: no apta para comida ni bebida.'] : [A.cover === 'barniz' ? `Barniz en frío ${low(bz[0])}: solo decorativo, no apto para alimentos.` : `${GLAZE[A.glaze].n}${A.dip !== 'no' ? ', con baño de ' + low(GLAZE[A.dip].n) + ' en el borde' : ''}. Acabado: ${A.finish === 'propio' ? 'el propio del esmalte' : low(FINISH[A.finish][0])}.`];
   const notes = [['Barro', [`${B.n}. Prepara ${Math.ceil(g * 1.15 / 10) * 10} g: ${Math.round(g)} g de la pieza y un 15 % de recortes.`, `Merma prevista: ${(B.shrink * 100).toFixed(0)} %. Confírmala con una tira de prueba de tu barro.`, ...(al ? [] : [B.temp + '.'])]]], H = hands();
   if (H) notes.push(['Sin torno', [`Base: disco de ${nf(H.base)} y ${nf(m.base * w)} de grosor.`, `Tiras de ${nf(H.d)} de grueso. Largo de cada vuelta, de abajo arriba: ${H.coils.map(q => (q.len * w).toFixed(0)).join(', ')} cm.`, ...(H.straight ? [`O con una plancha: ${nf(H.w * w + 1)} de largo por ${nf(H.h * w)} de alto, ${nf(H.t * w)} de grosor. Incluye 1 cm para solapar.`] : [])]]);
+  if (TEX[A.tex]?.i) notes.push(['Textura', [`${TEX[A.tex].n}, ${TEXW[A.texW].toLowerCase()}. Con ${TEX[A.tex].con}, con el barro todavía húmedo pero firme.`, TEX[A.tex].x, ...(A.texP ? ['Ya seca: pintura marrón muy aguada por encima y limpia enseguida con un trapo. Se queda en los huecos.'] : [])]]);
   notes.push(['Decoración', deco], ['Revisión', report().map(q => q[1])]); if (al) notes.push(['Secado', [`Unas ${dryHours()} horas, según el tiempo que haga. Tápala con plástico suelto el primer día, lejos del sol y del radiador.`]]); else if (p) notes.push(['Pasos', p.pasos.map((s, i) => `${i + 1}. ${s.t}`)]);
   return pdf({ title, end: air() ? 'Seca' : 'Cocida', sub: `${B.n}, ${TECH[A.tec].n.toLowerCase()}`, rows, notes, jpg: { data, w: 720, h: 540 }, seg: section(pos, A.clay.idx, cz + 1e-4), cx, w: m.w * w, h: m.h * w });
 }
@@ -284,7 +285,15 @@ export const nudge = { zoom: k => { R.cam.dist = clamp(R.cam.dist * k, 9, 110); 
 
 /* ---------- Escena ---------- */
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-function look() {
+function look() { return { ...look0(), grain: GRAIN[A.body], ...texture() }; }
+/** Dónde y cómo va la textura: por fuera, o por arriba si la pieza es plana. */
+function texture() {
+  const t = TEX[A.tex], m = A.m; if (!t?.i || !m?.b) return {}; const b = m.b, flat = m.h < m.dia * .3, H = flat ? m.dia / 2 : m.h, P = Math.max(.8, m.dia / 2 * .86), per = { 1: .17, 2: .36, 3: .34, 4: 1.25, 5: 2.15, 6: .52, 7: 1.7 }[t.i];
+  const rep = per ? Math.max(1, Math.round(6.2831853 * P / per / (t.i === 3 ? 4 : t.i === 1 ? 2 : 1))) * (t.i === 3 ? 4 : t.i === 1 ? 2 : 1) * per / 6.2831853 : P; // vueltas enteras: sin costura
+  const [lo, hi] = { toda: [-9, 99], abajo: [-9, H * .5], franja: [H * .32, H * .68], arriba: [H * .5, 99] }[A.texW] || [-9, 99];
+  return { tex: t.i, texC: [(b.min[0] + b.max[0]) / 2, (b.min[2] + b.max[2]) / 2, rep, flat ? 1 : 0], texR: [lo, hi, t.f, A.texP && (A.use || A.preview || A.stage !== 'humeda') ? 1 : 0] };
+}
+function look0() {
   const b = BODY[A.body]; let i = STAGES.indexOf(A.stage); const fin = A.use || A.preview;
   if (A.cover === 'barniz' && (fin || i >= 2)) return { dry: i >= 3 || fin ? mix(b.fired, [.8, .68, .58], .12) : b.dry, wet: b.wet, moist: 0, fired: 1, coat: VARNISH[A.varnish][1], speck: A.speck ? 1 : 0 };
   if (b.air) {
