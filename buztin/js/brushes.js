@@ -58,6 +58,15 @@ function plane(clay, c, R, n) {
 }
 
 /** ctx: {hit, R, power(0..1), dt, cam:{right,up,fwd}, soft} */
+/** Plantillas: distancia al borde, positiva dentro, con la figura entre -1 y 1. */
+export const FORMS = {
+  lunar: (x, y) => 1 - Math.hypot(x, y),
+  flor: (x, y) => (.58 + .42 * Math.abs(Math.cos(2.5 * Math.atan2(x, y))) - Math.hypot(x, y)) * .8,
+  estrella: (x, y) => { const k = Math.PI / 5, a = Math.abs(((Math.atan2(x, y) + k + 2 * Math.PI) % (2 * k)) - k), r = Math.hypot(x, y), bx = .44 * Math.cos(k), by = .44 * Math.sin(k), dx = bx - 1, l = Math.hypot(dx, by); return (by - ((r * Math.cos(a) - 1) * by - r * Math.sin(a) * dx) - by) / l; },
+  corazon: (x, y) => { x = Math.abs(x) * .58; y = y * .58 + .52; if (x + y > 1) return (.35355 - Math.hypot(x - .25, y - .75)) / .58; const q = .5 * Math.max(x + y, 0); return -Math.sqrt(Math.min(x * x + (y - 1) ** 2, (x - q) ** 2 + (y - q) ** 2)) * Math.sign(x - y) / .58; },
+  hoja: (x, y) => Math.abs(y) > 1 ? -1 : (.46 * (1 - y * y) * (1 - .25 * y) - Math.abs(x)) * .85,
+  franja: null
+};
 export const BRUSH = {
   pulgar(clay, x) {
     // El pulgar conserva su dirección al entrar y ensancha el hueco a su paso
@@ -175,12 +184,18 @@ export const BRUSH = {
     region(clay, p, R, (i, j, a, b, c, w) => { const N = clay.nor; if (N[j] * n[0] + N[j + 1] * n[1] + N[j + 2] * n[2] < 0) return; const k = Math.min(v, .012) * w; clay.pos[j] -= n[0] * k; clay.pos[j + 1] = Math.max(0, clay.pos[j + 1] - n[1] * k); clay.pos[j + 2] -= n[2] * k; tint(clay, i, 1, 1, .5 * w); });
     clay.normals();
   },
+  /** Pintura de borde nítido: se guarda la distancia al borde y el dibujo corta justo en la mitad. */
   pincel(clay, x) {
-    region(clay, x.hit.p, x.R * .8, (i, j, a, b, c, w) => {
-      const N = clay.nor, n = x.hit.n; if (N[j] * n[0] + N[j + 1] * n[1] + N[j + 2] * n[2] < -.1) return; const k = sat(w * 2.2) * .35 * (.4 + x.power), m = i * 6, M = clay.mat;
-      if (!x.paint) return tint(clay, i, 2, 0, k);
-      const q = M[m + 2] < .03 ? 1 : k / Math.max(k, M[m + 2] + k * (1 - M[m + 2])); for (let h = 0; h < 3; h++) M[m + 3 + h] += (x.paint[h] - M[m + 3 + h]) * q; tint(clay, i, 2, 1, k);
-    });
+    const M = clay.mat, N = clay.nor, P = clay.pos, e = x.edge, { p, n } = x.hit, S = x.R * .8, f = FORMS[x.form], ring = x.form === 'franja', far = ring ? 1e9 : (S * 1.25 + 2 * e) ** 2; let t, u;
+    if (f) { const up = Math.abs(n[1]) > .85 ? V.norm([p[0] - x.c[0] + 1e-4, 0, p[2] - x.c[1]]) : [0, 1, 0]; t = V.norm(V.mad(up, n, -V.dot(up, n))); u = V.cross(t, n); }
+    for (let i = 0, j = 0; i < clay.nv; i++, j += 3) {
+      const a = P[j] - p[0], b = P[j + 1] - p[1], c = P[j + 2] - p[2]; if (a * a + b * b + c * c > far) continue; let d;
+      if (ring) { const rx = P[j] - x.c[0], rz = P[j + 2] - x.c[1], l = Math.hypot(rx, rz) || 1; if (Math.abs(n[1]) > .85) { if (N[j + 1] * n[1] < .3) continue; d = S * .4 - Math.abs(l - Math.hypot(p[0] - x.c[0], p[2] - x.c[1])); } else { const o = (N[j] * rx + N[j + 2] * rz) / l, h = n[0] * (p[0] - x.c[0]) + n[2] * (p[2] - x.c[1]); if (o * h < 0) continue; d = S * .4 - Math.abs(b); } }
+      else { if (N[j] * n[0] + N[j + 1] * n[1] + N[j + 2] * n[2] < .05) continue; d = f ? f((a * u[0] + b * u[1] + c * u[2]) / S, (a * t[0] + b * t[1] + c * t[2]) / S) * S : S - Math.sqrt(a * a + b * b + c * c); }
+      const w = sat(.5 + d / (2 * e)), m = i * 6; if (w <= 0) continue;
+      if (!x.paint) { M[m + 2] = Math.min(M[m + 2], 1 - w); continue; }
+      if (w > .5 || M[m + 2] <= .5) for (let h = 0; h < 3; h++) M[m + 3 + h] = x.paint[h]; if (w > M[m + 2]) M[m + 2] = w;
+    }
     clay.moves++;
   }
 };

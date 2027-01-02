@@ -23,6 +23,7 @@ export const TEX = {
   puntos: { i: 6, n: 'Puntos', f: .28, con: 'la punta redonda de un palillo o de un pincel', x: 'Hunde la punta un par de milímetros, por filas y al tresbolillo.' },
   encaje: { i: 7, n: 'Ganchillo', f: .22, con: 'un tapete de ganchillo o una puntilla', x: 'Apóyalo sobre el barro, pásale una botella por encima sin apretar mucho y retíralo.' }
 };
+export const FORMN = { libre: 'A pulso', franja: 'Franja', lunar: 'Lunar', flor: 'Flor', hoja: 'Hoja', corazon: 'Corazón', estrella: 'Estrella' };
 export const TEXW = { toda: 'Entera', abajo: 'Abajo', franja: 'Una franja', arriba: 'Arriba' };
 /** c: color lineal · g: brillo propio (0 espejo, 1 mate) · o: opaco */
 export const GLAZE = {
@@ -89,7 +90,7 @@ export const TOOLS = {
   rodillo: { n: 'Rodillo', casa: 'una botella lisa y dos listones iguales', h: 'Rueda sobre el barro. No baja del grosor de los listones; cambia de dirección para que quede redonda.', keep: 1, guide: 1 },
   churro: { n: 'Tira', h: '', opt: { anillo: ['Vuelta entera', 'Toca el borde: se pone una tira de barro alrededor.'], asa: ['Asa', 'Arrastra de un punto a otro de la pared y sale un asa.'] }, coil: 1 },
   pieza: { n: 'Mover', casa: 'tus manos, con papel de horno debajo', h: '', opt: { mover: ['Mover', 'Arrastra una pieza suelta por la mesa.'], altura: ['Subir', 'Arrastra arriba o abajo.'], girar: ['Girar', 'Arrastra a los lados para girarla.'], doblar: ['Doblar', 'Arrastra a los lados: la plancha se curva hasta cerrar un cilindro.'] }, acts: 1 },
-  pincel: { n: 'Pintar', h: 'Elige un color y pinta con el dedo.', r: 1, f: 1, pal: 1 }
+  pincel: { n: 'Pintar', h: 'Elige un color. Pinta con el dedo o toca para poner una figura.', r: 1, f: 1, pal: 1 }
 };
 export const WTOOLS = {
   abrir: { n: 'Hacer hueco', h: 'Mantén el dedo en el centro. Luego arrastra hacia fuera para ensanchar.', r: 1 },

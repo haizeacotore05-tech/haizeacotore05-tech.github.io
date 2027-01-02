@@ -118,7 +118,7 @@ void main(){
     float tone_=1.+.055*a.w+.045*b.w+.035*c.w+.05*e.w+.06*e2.w*near; vec3 clay=mix(uDry,uWet,wetl)*tone_; clay*=1.-.30*pit*rg-.38*pin;
     clay=mix(clay,clay*vec3(1.34,1.28,1.20)+.03,smoothstep(.40,.55,ns(p*2.9+.55).w)*uGrain.z); clay=mix(clay,clay*vec3(.42,.38,.36),smoothstep(.44,.56,ns(p*2.3+.81).w)*uGrain.w);
     clay*=1.+inkP*.05; if(uBase.w>0.||uBase2.w>0.){ vec4 br=ns(vec3(p.x*.05,p.y*.62,p.z*.05)+.4); float hi=uBase2.w>0.?smoothstep(-.02,.03,vL.y-uBaseY-.07*a.w-.03*b.w):0.; vec4 q=mix(uBase,uBase2,hi); clay=mix(clay,q.rgb*(1.+.07*br.w+.03*c.w),q.a*.97); }
-    clay=mix(clay,mix(mix(vCol,vec3(.55),.22),vCol,uStage)*(1.+.12*b.w),smoothstep(.12,.75,vMat.z+.12*b.w)*.95);
+    clay=mix(clay,mix(mix(vCol,vec3(.55),.22),vCol,uStage)*(1.+.12*b.w),smoothstep(-1.,1.,(vMat.z+.035*b.w-.5)/max(fwidth(vMat.z)*.75,.02))*.96);
     clay*=1.-clamp(cav,0.,1.)*mix(.24,.20,uTexR.w); if(uTexR.w>0.) clay=mix(clay,clay*vec3(.34,.25,.19)+vec3(.012,.008,.005),smoothstep(.14,.62,cav+.16*c.w)*uTexR.w);
     float film=wet*smoothstep(.35,1.,vMat.x)*(1.-.35*rg);
     rough=mix(.86-.18*(1.-rg),.30+.2*rg,film); rough+=.1*b.w; f0=mix(.028,.045,film);

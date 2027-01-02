@@ -17,7 +17,7 @@ const cv = document.getElementById('gl'), ov = document.getElementById('over'), 
 const low = matchMedia('(pointer:coarse)').matches;
 export const A = {
   clay: new Clay(), wheel: null, tec: 'libre', tool: 'pulgar', opt: { aguja: 'cortar', alambre: 'quitar', churro: 'anillo', pieza: 'mover' },
-  R: 1.8, power: .55, base: .8, guide: .8, coil: .6, tilt: 0, speed: .75, moist: .85, gravity: true, stage: 'humeda', kiln: false, slow: true, cracks: 0, body: 'aireb', glaze: 'ninguno', custom: '#4d8fae', finish: 'propio', cover: 'esmalte', varnish: 'satin', dip: 'no', dipH: .7, speck: false, tex: 'no', texW: 'toda', texP: false, paint: '#344f8f', preview: false, lock: false, use: null, useSeed: 1, gag: Math.floor(Math.random() * COMBOS), metal: 'mezcla', stamps: [], rings: 0,
+  R: 1.8, power: .55, base: .8, guide: .8, coil: .6, tilt: 0, speed: .75, moist: .85, gravity: true, stage: 'humeda', kiln: false, slow: true, cracks: 0, body: 'aireb', glaze: 'ninguno', custom: '#4d8fae', finish: 'propio', cover: 'esmalte', varnish: 'satin', dip: 'no', dipH: .7, speck: false, tex: 'no', texW: 'toda', texP: false, paint: '#344f8f', preview: false, form: 'libre', rep: 1, lock: false, use: null, useSeed: 1, gag: Math.floor(Math.random() * COMBOS), metal: 'mezcla', stamps: [], rings: 0,
   cut: false, dims: true, ghostOn: true, proj: null, step: 0, ref: 'no', real: {}, m: null, st: { risk: 0, tip: 0, y: 0 }, pz: 1, undo: [], redo: [], sel: -1, name: ''
 };
 export const R = new Renderer(cv, low);
@@ -200,11 +200,20 @@ function moveTo(x, y, e) {
   }
 }
 function brushAt(x, y, dt) {
-  const s = stroke, h = pick(x, y); if (!h) return; const mv = s.hit ? V.dist(h.p, s.hit.p) : 0; s.axis = V.norm(V.lerp(s.axis || h.n, h.n, Math.min(1, .015 + mv / A.R * .5))); s.hit = h; const f = BRUSH[A.tool]; if (!f) return;
+  const s = stroke, h = pick(x, y); if (!h) return; if (A.tool === 'pincel') return paintAt(s, h); const mv = s.hit ? V.dist(h.p, s.hit.p) : 0; s.axis = V.norm(V.lerp(s.axis || h.n, h.n, Math.min(1, .015 + mv / A.R * .5))); s.hit = h; const f = BRUSH[A.tool]; if (!f) return;
   const msg = f(A.clay, { hit: h, cav: s.cav, axis: s.axis, still: (s.slid = (s.slid || 0) + mv * (s.dist > 12 ? 1 : 0)) < A.R * .6, R: A.R, power: press(s.e), dt, soft: soft(), cam: { right: R.view.R, up: R.view.U, fwd: R.view.F }, opt: s.o, paint: A.paint === 'goma' ? null : lin(A.paint), wet: () => { A.moist = Math.min(1, A.moist + dt * .02); } });
   if (msg && !s.msg) { s.msg = 1; say(msg); }
   if (['pulgar', 'pellizco', 'dedos', 'anadir'].includes(A.tool) && (!s.stampAt || V.dist(h.p, s.stampAt) > .95)) { s.stampAt = h.p; stamp(h); }
   if (['alisar', 'esponja', 'costilla', 'raspador', 'vaciador'].includes(A.tool)) for (const q of A.stamps) if (V.dist(q, h.p) < A.R) q[3] *= Math.exp(-dt * 7);
+}
+/** Pinta donde tocas y, si quieres, también en los mismos puntos dando la vuelta. */
+function paintAt(s, h) {
+  const k = A.clay, free = A.form === 'libre'; if (!free && s.done) return; s.done = 1; s.hit = h; if (!s.c) { const b = k.bounds(), p = k.pos, lim = (b.max[1] - b.min[1]) * .12; let x = 0, z = 0, n = 0, a = 0; for (let j = 0; j < p.length; j += 3) if (p[j + 1] < lim) { x += p[j]; z += p[j + 2]; n++; } for (let i = 0; i < k.nv; i += 7) a += k.area[i]; s.c = [x / (n || 1), z / (n || 1)]; s.edge = clamp(1.15 * Math.sqrt(a / Math.ceil(k.nv / 7)), .05, .2); }
+  const o = { R: A.R, edge: s.edge, c: s.c, form: free ? null : A.form, paint: A.paint === 'goma' ? null : lin(A.paint) }, N = A.form === 'franja' ? 1 : A.rep;
+  for (let i = 0; i < N; i++) {
+    let q = h; if (i) { const a = 2 * Math.PI * i / N, c = Math.cos(a), e = Math.sin(a), f = (v, x, z) => { const X = v[0] - x, Z = v[2] - z; return [X * c - Z * e + x, v[1], X * e + Z * c + z]; }, p = f(h.p, ...s.c), n = f(h.n, 0, 0), P = k.pos, M = k.nor; let b = 2.2, t = -1; for (let j = 0; j < P.length; j += 3) { const d = (P[j] - p[0]) ** 2 + (P[j + 1] - p[1]) ** 2 + (P[j + 2] - p[2]) ** 2; if (d < b && M[j] * n[0] + M[j + 1] * n[1] + M[j + 2] * n[2] > .2) { b = d; t = j; } } if (t < 0) continue; q = { p: [P[t], P[t + 1], P[t + 2]], n: [M[t], M[t + 1], M[t + 2]] }; }
+    BRUSH.pincel(k, { ...o, hit: q });
+  }
 }
 function stamp(h) { const u = V.norm(V.sub(R.view.U, V.mul(h.n, V.dot(R.view.U, h.n)))), a = Math.random() * .7 - .35, w = V.cross(h.n, u), t = V.add(V.mul(u, Math.cos(a)), V.mul(w, Math.sin(a))); A.stamps.push([...h.p, .75, ...t, Math.random() * 6]); while (A.stamps.length > 20) A.stamps.shift(); }
 /** Las huellas viajan con el barro: se re-pegan a la superficie. */
