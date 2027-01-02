@@ -2520,7 +2520,10 @@ function Reveal({children, delay=0}){
 /* ---- Fotos: viven en fotos.json (y en FOTOS de cada entrega); construir.mjs las junta en fotos.js ---- */
 const FOTOS = window.MIRADERO_FOTOS || {};
 const COMMONS = "https://commons.wikimedia.org";
-const fotoUrl=(f,w)=>COMMONS+"/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w;
+const fotoUrl=(x,w)=>{ const n=encodeURIComponent(x.f.replace(/ /g,"_"));
+  return "https://upload.wikimedia.org/wikipedia/commons/thumb/"+x.h+"/"+n+"/"+w+"px-"+n+(/\.svg$/i.test(x.f)?".png":""); };
+/* si falla la grande se prueba la mediana, y luego el archivo tal cual (originales pequeños) */
+const fotoSrc=(x,i)=> i===0?fotoUrl(x,960): i===1?fotoUrl(x,500): COMMONS+"/wiki/Special:FilePath/"+encodeURIComponent(x.f)+"?width=960";
 const fotoPag=f=>COMMONS+"/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
 const CREDITOS = {};
 function Credito({f}){
@@ -2547,16 +2550,16 @@ function Foto({x, nombre}){
     const k=e=>{ if(e.key==="Escape") setVer(false); };
     window.addEventListener("keydown",k); return ()=>window.removeEventListener("keydown",k);
   },[ver]);
-  if(mal>1) return null;
+  if(mal>2) return null;
   const alt=x.p||nombre;
   return (
     <figure className="foto">
       <button className="foto-b" onClick={()=>setVer(true)} aria-label={"Ampliar la foto de "+nombre}>
-        <img src={fotoUrl(x.f, mal?500:960)} alt={alt} loading="lazy" onError={()=>setMal(m=>m+1)}/>
+        <img src={fotoSrc(x,mal)} alt={alt} loading="lazy" onError={()=>setMal(m=>m+1)}/>
       </button>
       <figcaption>{x.p && <span>{x.p}</span>}<Credito f={x.f}/></figcaption>
       {ver && ReactDOM.createPortal(<div className="foto-g" role="dialog" aria-label={nombre} onClick={()=>setVer(false)}>
-        <img src={fotoUrl(x.f, mal?500:960)} alt={alt}/>
+        <img src={fotoSrc(x,mal)} alt={alt}/>
         <button aria-label="Cerrar la foto">✕</button>
       </div>, document.body)}
     </figure>
@@ -3445,7 +3448,7 @@ function Flashcards({cards, srs, grade, back}){
           <div className="fc-face fc-back">
             <div className="cue">{reverse? "Es…" : "Significa"}</div>
             <div className="big" style={{marginBottom:"8px"}}>{reverse? c.front : c.front}</div>
-            {FOTOS[c.ref.id] && <img className="fc-foto" src={fotoUrl(FOTOS[c.ref.id][0].f,500)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}
+            {FOTOS[c.ref.id] && <img className="fc-foto" src={fotoUrl(FOTOS[c.ref.id][0],500)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}
             <div className="def">{reverse? c.back : c.back}</div>
           </div>
         </div>

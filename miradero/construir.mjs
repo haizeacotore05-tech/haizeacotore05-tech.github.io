@@ -1,5 +1,5 @@
 // Valida las entregas de semanas/*.json y las junta en novedades.js. Uso: node construir.mjs
-import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
+import fs from 'fs';import crypto from 'crypto';import path from 'path';import {fileURLToPath} from 'url';
 const D=path.dirname(fileURLToPath(import.meta.url));
 const C={ENTRIES:'id term cat sub em short tech reg ex syn ant rel etim conf',BUILDINGS:'id name zone em location year architect style orig now history look terms',SPECIES:'id common sci eus cat em desc leaf bark flower fruit bloom habitat curio uses ecology similar',MYTHOLOGY:'id name group em desc domain lugar legend curio rel lugares',CULTURE:'id name group em desc quees donde como curio rel',EUSKERA:'id eu es group nota ejemplo',TOPONYMS:'id name significado teorias curio'};
 const LISTA=new Set('ex syn ant rel conf look terms similar lugares'.split(' '));
@@ -32,6 +32,8 @@ for(const s of sem)for(const id in s.FOTOS||{})fotos[id]=s.FOTOS[id];
 for(const id in fotos){if(!todos.has(id))err.push('foto de algo que no existe: '+id);for(const x of fotos[id])if(!x.f||!/\.(jpe?g|png|svg|webp)$/i.test(x.f))err.push('foto mal escrita en '+id)}
 if(err.length){console.error('NO SE HA CONSTRUIDO:\n- '+err.join('\n- '));process.exit(1)}
 fs.writeFileSync(path.join(D,'novedades.js'),'window.MIRADERO_NOVEDADES='+JSON.stringify(sem).replace(/</g,'\\u003c')+';\n');
+// h: carpeta del archivo en upload.wikimedia.org, que sale del md5 del nombre
+for(const id in fotos)for(const x of fotos[id]){const m=crypto.createHash('md5').update(x.f.replace(/ /g,'_')).digest('hex');x.h=m[0]+'/'+m.slice(0,2)}
 fs.writeFileSync(path.join(D,'fotos.js'),'window.MIRADERO_FOTOS='+JSON.stringify(fotos).replace(/</g,'\\u003c')+';\n');
 if(process.argv[2]==='--lista')for(const n in C)console.log(n+': '+[...ids[n]].join(', '));
 console.log(`OK: ${sem.length} entregas, ${Object.values(ids).reduce((a,b)=>a+b.size,0)} fichas en total`);
