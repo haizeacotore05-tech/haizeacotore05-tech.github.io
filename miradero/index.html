@@ -507,6 +507,11 @@ h1.page+.lede{margin-top:18px}
 @media(min-width:720px){.hero{height:560px;border-radius:0 0 22px 22px}.sheet{border-radius:26px}}
 /* ===== fotos ===== */
 .fotos{margin:12px 0 18px;display:grid;gap:18px}
+.fotos.varias{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+.fotos.varias::-webkit-scrollbar{display:none}
+.fotos.varias .foto{flex:0 0 86%;scroll-snap-align:start}
+.fotos.varias .foto-b img{height:250px;object-fit:cover}
+@media(min-width:720px){.fotos.varias .foto{flex-basis:calc(50% - 6px)}}
 .foto{margin:0}
 .foto-b{display:block;width:100%;padding:0;border:0;background:#E4DBCB;border-radius:16px;overflow:hidden;min-height:180px;cursor:zoom-in}
 .foto-b img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain}
@@ -2567,7 +2572,7 @@ function Foto({x, nombre}){
 }
 function Fotos({id, nombre}){
   const l=FOTOS[id]; if(!l) return null;
-  return <div className="fotos">{l.map(x=><Foto key={x.f} x={x} nombre={nombre}/>)}</div>;
+  return <div className={"fotos"+(l.length>1?" varias":"")}>{l.map(x=><Foto key={x.f} x={x} nombre={nombre}/>)}</div>;
 }
 function Sheet({title, onClose, children, badge, foto}){
   useEffect(()=>{ document.body.style.overflow="hidden"; return ()=>{document.body.style.overflow="";}; },[]);
