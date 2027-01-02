@@ -12,7 +12,7 @@ const err=[],sem=[];
 for(const f of fs.readdirSync(path.join(D,'semanas')).filter(f=>/^\d{4}-\d\d-\d\d\.json$/.test(f)).sort()){
   const s=JSON.parse(fs.readFileSync(path.join(D,'semanas',f),'utf8'));const e=m=>err.push(f+': '+m);
   if(s.fecha+'.json'!==f)e('la fecha no coincide con el archivo');if(!s.titulo||!s.texto)e('falta titulo o texto');
-  for(const k in s)if(!C[k]&&!['fecha','titulo','texto','CORRECCIONES'].includes(k))e('clave desconocida '+k);
+  for(const k in s)if(!C[k]&&!['fecha','titulo','texto','CORRECCIONES','FOTOS'].includes(k))e('clave desconocida '+k);
   for(const n in C)for(const x of s[n]||[]){
     if(ids[n].has(x.id))e(n+' id repetido '+x.id);ids[n].add(x.id);
     for(const c of C[n].split(' ')){const v=x[c];if(LISTA.has(c)?!Array.isArray(v):(typeof v!=='string'||!v.trim()))e(`${n}/${x.id}: campo ${c} mal`)}
@@ -23,7 +23,17 @@ for(const f of fs.readdirSync(path.join(D,'semanas')).filter(f=>/^\d{4}-\d\d-\d\
   sem.push(s);
 }
 for(const s of sem){for(const n of ['MYTHOLOGY','CULTURE'])for(const x of s[n]||[])for(const r of x.rel)if(!ids[n].has(r))err.push(`${s.fecha}: ${x.id}.rel apunta a ${r}, que no existe`);for(const x of s.BUILDINGS||[])for(const t of x.terms)if(!ids.ENTRIES.has(t))err.push(`${s.fecha}: ${x.id}.terms apunta a ${t}, que no existe`)}
+// fotos.json: id -> [{f: nombre exacto del archivo en Wikimedia Commons, p: pie opcional}]. Cada entrega puede traer FOTOS con el mismo formato.
+const fotos=JSON.parse(fs.readFileSync(path.join(D,'fotos.json'),'utf8'));
+const zonas=html.slice(html.indexOf('const ZONES = ['),html.indexOf('const SPECIES = [')).matchAll(/\{id:"([^"]+)"/g);
+const extra=[...html.matchAll(/^(?:MYTHOLOGY|CULTURE)\.push\(([\s\S]*?)^\);/gm)].flatMap(m=>[...m[1].matchAll(/\{id:"([^"]+)"/g)].map(x=>x[1]));
+const todos=new Set([...Object.values(ids).flatMap(s=>[...s]),...extra,...[...zonas].map(m=>m[1])]);
+for(const s of sem)for(const id in s.FOTOS||{})fotos[id]=s.FOTOS[id];
+for(const id in fotos){if(!todos.has(id))err.push('foto de algo que no existe: '+id);for(const x of fotos[id])if(!x.f||!/\.(jpe?g|png|svg|webp)$/i.test(x.f))err.push('foto mal escrita en '+id)}
 if(err.length){console.error('NO SE HA CONSTRUIDO:\n- '+err.join('\n- '));process.exit(1)}
 fs.writeFileSync(path.join(D,'novedades.js'),'window.MIRADERO_NOVEDADES='+JSON.stringify(sem).replace(/</g,'\\u003c')+';\n');
+fs.writeFileSync(path.join(D,'fotos.js'),'window.MIRADERO_FOTOS='+JSON.stringify(fotos).replace(/</g,'\\u003c')+';\n');
 if(process.argv[2]==='--lista')for(const n in C)console.log(n+': '+[...ids[n]].join(', '));
 console.log(`OK: ${sem.length} entregas, ${Object.values(ids).reduce((a,b)=>a+b.size,0)} fichas en total`);
+
+console.log(`Fotos: ${Object.keys(fotos).length} fichas. Sin foto: ${[...todos].filter(i=>!fotos[i]).join(', ')}`);

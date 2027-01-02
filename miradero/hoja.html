@@ -7,6 +7,6 @@ if(s[1]===':'&&'eswfu'.includes(s[0]))p=await G('https://'+({e:'en',s:'es',u:'eu
 else if(s.startsWith('c:'))p=await G(CO+base+'generator=categorymembers&gcmtype=file&gcmlimit=30&gcmtitle='+e('Category:'+t));
 else if(s.startsWith('x:'))p=await G(CO+base+'titles='+e(t.split('^').map(x=>'File:'+x).join('|')));
 else p=(await G(CO+base+'generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch='+e('filetype:bitmap '+s))).sort((a,b)=>a.index-b.index);
-return p.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.title)&&x.imageinfo&&!/icon|logo|flag|Question_book|Commons-|Wik/i.test(x.title)).slice(0,n)}
+return p.filter(x=>/\.(jpe?g|png|webp|svg)$/i.test(x.title)&&x.imageinfo&&!/icon|logo|flag|Question_book|Commons-|Wik/i.test(x.title)).slice(0,n)}
 (async()=>{const out=await Promise.all(L.map(async([id,s],z)=>{const r=document.createElement('div');r.className='r';r.innerHTML='<b>'+id+'</b>';a.append(r);await sl(z*350);const S=s.split('!');let ps=[];for(const q of S)ps=ps.concat(await src(q.trim(),Math.ceil(10/S.length)));
 ps.forEach((p,i)=>{const d=document.createElement('div');d.dataset.n=i+1;const u=p.imageinfo[0].thumburl;let t=0;const g=()=>{const m=new Image();m.onload=()=>{d.style.backgroundImage='url("'+u+'")'};m.onerror=()=>{if(t++<6)setTimeout(g,900*t+Math.random()*900)};m.src=u};g();r.append(d)});return id+': '+ps.map((p,i)=>(i+1)+'='+p.title.replace(/^[^:]*:/,'')).join(' | ')}));await sl(7000);fin.textContent='FIN '+out.join(' // ')})()</script>

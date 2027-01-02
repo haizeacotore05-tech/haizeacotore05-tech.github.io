@@ -505,6 +505,18 @@ h1.page+.lede{margin-top:18px}
 #leaves{z-index:1}
 @media(min-width:560px){.hero{height:min(84vw,560px)}.hero h2{max-width:17ch}}
 @media(min-width:720px){.hero{height:560px;border-radius:0 0 22px 22px}.sheet{border-radius:26px}}
+/* ===== fotos ===== */
+.fotos{margin:12px 0 18px;display:grid;gap:18px}
+.foto{margin:0}
+.foto-b{display:block;width:100%;padding:0;border:0;background:#E4DBCB;border-radius:16px;overflow:hidden;min-height:180px;cursor:zoom-in}
+.foto-b img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain}
+.foto figcaption{padding:9px 2px 0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.foto figcaption span{display:block}
+.foto-cr{display:inline-block;padding:4px 0;font-size:12px;color:var(--ink3);text-decoration:none;overflow-wrap:anywhere}
+.foto-g{position:fixed;inset:0;z-index:200;background:rgba(24,20,16,.94);display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+.foto-g img{max-width:100%;max-height:100%;object-fit:contain}
+.foto-g button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#F4EFE3;color:#231C15;font-size:17px}
+.fc-foto{display:block;max-width:100%;height:130px;object-fit:cover;border-radius:12px;margin:0 auto 10px}
 </style>
 </head>
 <body>
@@ -569,6 +581,7 @@ h1.page+.lede{margin-top:18px}
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <script src="novedades.js"></script>
+<script src="fotos.js"></script>
 <script type="text/babel" data-presets="react">
 const {useState,useEffect,useRef,useMemo,useCallback} = React;
 
@@ -2071,12 +2084,12 @@ MYTHOLOGY.push(
   curio:"Su nombre recuerda al de los «moros» de otras leyendas ibéricas, aunque en la tradición vasca no tiene relación histórica real con el islam medieval; es, sencillamente, el nombre que recibió lo más antiguo e inexplicable.",
   rel:["jentilak"],lugares:["Dólmenes y calzadas"]},
 
- {id:"lehoinabar",name:"Lehoi Nabarra",group:"Figuras populares",em:"🦁",
-  desc:"El león rampante que corona el escudo de Bilbao, símbolo heráldico de la villa desde su fundación.",
-  domain:"No es una criatura de cueva ni de bosque, sino un símbolo: representa la fuerza y el linaje de los Señores de Bizkaia en el escudo de la ciudad.",
-  lugar:"Presente en el escudo oficial de Bilbao, en edificios institucionales y en el nombre de alguna que otra sociedad local.",
-  legend:"Se dice que el león del escudo original, más antiguo, aparecía incluso coronado, en referencia al señorío.",
-  curio:"El león no es una criatura autóctona de Bizkaia: su presencia en el escudo sigue la tradición heráldica medieval europea, no una leyenda de aparición real.",
+ {id:"lehoinabar",name:"Los lobos del escudo",group:"Figuras populares",em:"🐺",
+  desc:"Los dos lobos negros que aparecen en el escudo de Bilbao, junto al puente y la iglesia de San Antón.",
+  domain:"No son criaturas de cueva ni de bosque, sino un símbolo: vienen de las armas de la casa de Haro, los señores de Bizkaia que fundaron la villa.",
+  lugar:"En el escudo oficial de Bilbao y en los edificios públicos que lo llevan.",
+  legend:"El escudo cuenta Bilbao en tres trazos: el puente viejo, la iglesia que se levantó a su lado y los lobos de quien fundó la villa.",
+  curio:"El apellido Haro lleva sus lobos en el escudo. Don Diego López V de Haro dio la carta fundacional a Bilbao en el año 1300, y por eso la Gran Vía lleva su nombre.",
   rel:[],lugares:["El escudo de Bilbao"]}
 );
 Object.assign(MYTH_BY_ID, Object.fromEntries(MYTHOLOGY.slice(-3).map(m=>[m.id,m])));
@@ -2504,7 +2517,56 @@ function Reveal({children, delay=0}){
 }
 
 /* ============ COMPONENTES COMPARTIDOS ============ */
-function Sheet({title, onClose, children, badge}){
+/* ---- Fotos: viven en fotos.json (y en FOTOS de cada entrega); construir.mjs las junta en fotos.js ---- */
+const FOTOS = window.MIRADERO_FOTOS || {};
+const COMMONS = "https://commons.wikimedia.org";
+const fotoUrl=(f,w)=>COMMONS+"/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width="+w;
+const fotoPag=f=>COMMONS+"/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
+const CREDITOS = {};
+function Credito({f}){
+  const [c,setC]=useState(CREDITOS[f]||"");
+  useEffect(()=>{
+    if(CREDITOS[f]){ setC(CREDITOS[f]); return; }
+    let vivo=true;
+    fetch(COMMONS+"/w/api.php?origin=*&action=query&format=json&formatversion=2&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&titles="+encodeURIComponent("File:"+f))
+      .then(r=>r.json()).then(j=>{
+        const m=j.query.pages[0].imageinfo[0].extmetadata;
+        const a=new DOMParser().parseFromString((m.Artist||{}).value||"","text/html").body.textContent.replace(/\s+/g," ").trim().slice(0,60);
+        const t=[a,(m.LicenseShortName||{}).value].filter(Boolean).join(" · ");
+        if(t){ CREDITOS[f]=t; if(vivo) setC(t); }
+      }).catch(()=>{});
+    return ()=>{vivo=false;};
+  },[f]);
+  return <a className="foto-cr" href={fotoPag(f)} target="_blank" rel="noopener">{c?"Foto: "+c:"Foto: Wikimedia Commons"}</a>;
+}
+function Foto({x, nombre}){
+  const [mal,setMal]=useState(0);
+  const [ver,setVer]=useState(false);
+  useEffect(()=>{
+    if(!ver) return;
+    const k=e=>{ if(e.key==="Escape") setVer(false); };
+    window.addEventListener("keydown",k); return ()=>window.removeEventListener("keydown",k);
+  },[ver]);
+  if(mal>1) return null;
+  const alt=x.p||nombre;
+  return (
+    <figure className="foto">
+      <button className="foto-b" onClick={()=>setVer(true)} aria-label={"Ampliar la foto de "+nombre}>
+        <img src={fotoUrl(x.f, mal?500:960)} alt={alt} loading="lazy" onError={()=>setMal(m=>m+1)}/>
+      </button>
+      <figcaption>{x.p && <span>{x.p}</span>}<Credito f={x.f}/></figcaption>
+      {ver && ReactDOM.createPortal(<div className="foto-g" role="dialog" aria-label={nombre} onClick={()=>setVer(false)}>
+        <img src={fotoUrl(x.f, mal?500:960)} alt={alt}/>
+        <button aria-label="Cerrar la foto">✕</button>
+      </div>, document.body)}
+    </figure>
+  );
+}
+function Fotos({id, nombre}){
+  const l=FOTOS[id]; if(!l) return null;
+  return <div className="fotos">{l.map(x=><Foto key={x.f} x={x} nombre={nombre}/>)}</div>;
+}
+function Sheet({title, onClose, children, badge, foto}){
   useEffect(()=>{ document.body.style.overflow="hidden"; return ()=>{document.body.style.overflow="";}; },[]);
   return (
     <div className="scrim" onClick={onClose}>
@@ -2516,6 +2578,7 @@ function Sheet({title, onClose, children, badge}){
         </div>
         <div className="sheet-bd">
           <h2 className="display" style={{fontSize:"27px",fontWeight:600,margin:"0 0 2px",letterSpacing:"-.01em"}}>{title}</h2>
+          {foto && <Fotos key={foto} id={foto} nombre={title}/>}
           {children}
         </div>
       </div>
@@ -2529,7 +2592,7 @@ function Star({on,onClick}){
 function EntryDetail({entry, onClose, fav, toggleFav}){
   const e=entry;
   return (
-    <Sheet title={e.term} onClose={onClose} badge={CAT_LABEL[e.cat]+(e.sub?" · "+e.sub:"")}>
+    <Sheet title={e.term} foto={e.id} onClose={onClose} badge={CAT_LABEL[e.cat]+(e.sub?" · "+e.sub:"")}>
       <div className="wrap" style={{margin:"8px 0 4px"}}>
         {e.reg && <span className="tag reg">{e.reg}</span>}
         <button className="chip ghost" onClick={()=>toggleFav(e.id)} style={{padding:"4px 11px",fontSize:"13px"}}>
@@ -2825,7 +2888,7 @@ function NaturePage({openSpecies, go}){
 }
 function SpeciesDetail({sp, onClose}){
   return (
-    <Sheet title={sp.common} onClose={onClose} badge={"Naturaleza · "+sp.cat}>
+    <Sheet title={sp.common} foto={sp.id} onClose={onClose} badge={"Naturaleza · "+sp.cat}>
       <div className="wrap" style={{margin:"6px 0"}}>
         <span className="tag" style={{fontStyle:"italic",textTransform:"none",letterSpacing:0}}>{sp.sci}</span>
         <span className="tag reg">euskera: {sp.eus}</span>
@@ -2897,7 +2960,7 @@ function MythologyPage({openMyth}){
 }
 function MythDetail({m, onClose, openMyth}){
   return (
-    <Sheet title={m.name} onClose={onClose} badge={"Mitología · "+m.group}>
+    <Sheet title={m.name} foto={m.id} onClose={onClose} badge={"Mitología · "+m.group}>
       <p style={{marginTop:"6px"}}>{m.desc}</p>
 
       <div className="def-block">
@@ -2969,7 +3032,7 @@ function CulturePage({openCulture}){
 }
 function CultureDetail({c, onClose, openCulture}){
   return (
-    <Sheet title={c.name} onClose={onClose} badge={"Cultura · "+c.group}>
+    <Sheet title={c.name} foto={c.id} onClose={onClose} badge={"Cultura · "+c.group}>
       <p style={{marginTop:"6px"}}>{c.desc}</p>
 
       <div className="def-block">
@@ -3058,7 +3121,7 @@ function EuskeraPage({openEuskera, openToponym}){
 }
 function EuskeraDetail({e, onClose}){
   return (
-    <Sheet title={e.eu} onClose={onClose} badge={"Euskera · "+e.group}>
+    <Sheet title={e.eu} foto={e.id} onClose={onClose} badge={"Euskera · "+e.group}>
       <p style={{marginTop:"6px",fontSize:"20px"}} className="display">{e.es}</p>
       <div className="def-block">
         <div className="def-label">Para fijarlo</div>
@@ -3071,7 +3134,7 @@ function EuskeraDetail({e, onClose}){
 }
 function ToponymDetail({t, onClose}){
   return (
-    <Sheet title={t.name} onClose={onClose} badge="Topónimo">
+    <Sheet title={t.name} foto={t.id} onClose={onClose} badge="Topónimo">
       <div className="def-block">
         <div className="def-label">Qué significa</div>
         <p style={{margin:0}}>{t.significado}</p>
@@ -3154,7 +3217,7 @@ function BilbaoPage({openBuilding, openZone, openEntry}){
 
 function BuildingDetail({b, onClose, openEntry}){
   return (
-    <Sheet title={b.name} onClose={onClose} badge={"Bilbao · "+b.zone}>
+    <Sheet title={b.name} foto={b.id} onClose={onClose} badge={"Bilbao · "+b.zone}>
       <div className="wrap" style={{margin:"6px 0 10px"}}>
         <span className="tag">{b.style}</span>
         <span className="pill">{b.year}</span>
@@ -3190,7 +3253,7 @@ function BuildingDetail({b, onClose, openEntry}){
 
 function ZoneDetail({z, onClose, openEntry, openBuilding}){
   return (
-    <Sheet title={z.name} onClose={onClose} badge="Paseo por Bilbao">
+    <Sheet title={z.name} foto={z.id} onClose={onClose} badge="Paseo por Bilbao">
       <p style={{marginTop:"6px"}}>{z.intro}</p>
       <div className="bilbao-note" style={{marginTop:"12px"}}>
         <div className="eyebrow" style={{marginBottom:"5px"}}>Mira a tu alrededor</div>
@@ -3382,6 +3445,7 @@ function Flashcards({cards, srs, grade, back}){
           <div className="fc-face fc-back">
             <div className="cue">{reverse? "Es…" : "Significa"}</div>
             <div className="big" style={{marginBottom:"8px"}}>{reverse? c.front : c.front}</div>
+            {FOTOS[c.ref.id] && <img className="fc-foto" src={fotoUrl(FOTOS[c.ref.id][0].f,500)} alt="" onError={e=>{e.currentTarget.style.display="none";}}/>}
             <div className="def">{reverse? c.back : c.back}</div>
           </div>
         </div>
